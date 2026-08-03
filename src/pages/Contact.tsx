@@ -1,97 +1,249 @@
-import React, { useEffect } from "react";
-import HamburgerMenu from "../components/HamburgerMenu";
-import Footer from "../components/Footer";
-import CircularButton from "../components/CircularButton";
-import { ArrowLeft, Mail, MapPin, Linkedin, Twitter, Instagram } from "lucide-react";
-import { Link } from "react-router-dom";
+import React, { useState } from "react";
+import { Mail, MapPin, Instagram, ArrowUpRight, Store, Handshake } from "lucide-react";
+import PageLayout from "../components/PageLayout";
+import Reveal from "../components/Reveal";
+import { brands } from "../data/brands";
+
+const EMAIL = "info@enp-brands.com";
+
+const enquiryTypes = [
+  { value: "brand", label: "Brand partnership", icon: Handshake },
+  { value: "retail", label: "Retail / wholesale", icon: Store },
+  { value: "other", label: "Something else", icon: Mail },
+];
 
 const Contact: React.FC = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  const [type, setType] = useState("brand");
+  const [form, setForm] = useState({ name: "", company: "", email: "", brand: "", message: "" });
 
-  const scrollToLocations = () => {
-    const locationsSection = document.getElementById('locations-section');
-    if (locationsSection) {
-      locationsSection.scrollIntoView({ behavior: 'smooth' });
-    }
+  const update =
+    (key: keyof typeof form) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+      setForm((f) => ({ ...f, [key]: e.target.value }));
+
+  /**
+   * There is no backend on this site, so the form composes a well-structured
+   * mailto: rather than pretending to submit somewhere.
+   */
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const label = enquiryTypes.find((t) => t.value === type)?.label ?? "Enquiry";
+    const subject = `${label} — ${form.company || form.name || "Website enquiry"}`;
+    const body = [
+      `Name: ${form.name}`,
+      `Company: ${form.company}`,
+      `Email: ${form.email}`,
+      form.brand && `Brand of interest: ${form.brand}`,
+      "",
+      form.message,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
   };
 
+  const field =
+    "w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink placeholder:text-muted-ink/60 transition-colors focus:border-brand focus:outline-none";
+
   return (
-    <div className="min-h-screen bg-black text-white">
-      <HamburgerMenu />
-      
-      {/* First Section: Hero with Email and Scroll Button */}
-      <section className="h-[80vh] flex flex-col items-center justify-center px-6 relative">
-        <div className="max-w-6xl mx-auto w-full">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-16">
-            {/* Left side: Heading and Email */}
-            <div className="text-left flex-1">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 leading-tight">
-                We are ready when you are
-              </h1>
-              <div className="mt-8">
-                <p className="text-lg md:text-xl text-gray-300 mb-2">Email us at</p>
-                <a href="mailto:info@enp-brands.com" className="text-2xl md:text-3xl font-semibold hover:text-gray-300 transition-colors">
-                  info@enp-brands.com
-                </a>
-              </div>
-            </div>
-            
-            {/* Right side: Circular Button */}
-            <div className="flex-shrink-0">
-              <CircularButton 
-                text="OUR LOCATION • OUR LOCATION • " 
-                arrowDirection="down"
-                onClick={scrollToLocations}
-                className="text-white"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Second Section: Our Location */}
-      <section id="locations-section" className="pt-0 pb-20 px-6">
-        <div className="container mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16">Our location</h2>
-          <div className="max-w-md mx-auto">
-            {/* Lebanon */}
-            <div className="bg-gray-800 p-6 rounded-lg">
-              <h3 className="text-2xl font-bold mb-4">Lebanon</h3>
-              <div className="space-y-1 text-gray-300 text-sm">
-                <p className="font-semibold text-white">ENP Brands</p>
-                <p>Beirut</p>
-              </div>
-              <button className="mt-4 text-xs font-semibold text-white border-b border-white/30 hover:border-white transition-colors">
-                GOOGLE MAPS
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Third Section: Find Us Online */}
-      <section className="py-20 px-6 border-t border-gray-800">
-        <div className="container mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-12">Our B2C Store</h2>
-          
-          {/* Website Link */}
-          <div className="flex justify-center">
-            <a 
-              href="https://mibebe.store/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-2xl md:text-3xl font-semibold hover:text-gray-300 transition-colors"
+    <PageLayout
+      title="Contact — ENP Brands"
+      description="Get in touch with ENP Brands about brand representation, distribution or stocking our portfolio."
+    >
+      {/* ------------------------------------------------------------ Page head */}
+      <section className="bg-sand pt-[72px]">
+        <div className="shell py-16 md:py-24">
+          <Reveal>
+            <p className="eyebrow">Contact</p>
+          </Reveal>
+          <Reveal delay={80}>
+            <h1 className="display-lg mt-5 max-w-3xl text-ink">We're ready when you are.</h1>
+          </Reveal>
+          <Reveal delay={160}>
+            <p className="lede mt-7 max-w-2xl">
+              Brand owners looking for regional representation, retailers looking to stock our
+              portfolio, or anything in between — send us the details and we'll come back to you.
+            </p>
+          </Reveal>
+          <Reveal delay={220}>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="mt-8 inline-block font-display text-2xl font-extrabold text-ink transition-colors hover:text-brand sm:text-3xl"
             >
-              mibebe.store
+              {EMAIL}
             </a>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------- Form + details */}
+      <section className="section">
+        <div className="shell grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+          {/* Form */}
+          <Reveal>
+            <div className="card-surface p-7 md:p-10">
+              <h2 className="display-sm font-extrabold text-ink">Send an enquiry</h2>
+
+              <div className="mt-7 flex flex-wrap gap-2">
+                {enquiryTypes.map((t) => (
+                  <button
+                    key={t.value}
+                    type="button"
+                    onClick={() => setType(t.value)}
+                    aria-pressed={type === t.value}
+                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-medium transition-all ${
+                      type === t.value
+                        ? "border-ink bg-ink text-white"
+                        : "border-line text-muted-ink hover:border-ink hover:text-ink"
+                    }`}
+                  >
+                    <t.icon className="h-3.5 w-3.5" />
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+
+              <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="name" className="mb-2 block text-[13px] font-medium text-ink">
+                      Name
+                    </label>
+                    <input
+                      id="name"
+                      required
+                      value={form.name}
+                      onChange={update("name")}
+                      className={field}
+                      placeholder="Your full name"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="company" className="mb-2 block text-[13px] font-medium text-ink">
+                      Company
+                    </label>
+                    <input
+                      id="company"
+                      value={form.company}
+                      onChange={update("company")}
+                      className={field}
+                      placeholder="Company or store name"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="email" className="mb-2 block text-[13px] font-medium text-ink">
+                    Email
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    required
+                    value={form.email}
+                    onChange={update("email")}
+                    className={field}
+                    placeholder="you@company.com"
+                  />
+                </div>
+
+                {type === "retail" && (
+                  <div>
+                    <label htmlFor="brand" className="mb-2 block text-[13px] font-medium text-ink">
+                      Brand of interest
+                    </label>
+                    <select id="brand" value={form.brand} onChange={update("brand")} className={field}>
+                      <option value="">Any / the whole portfolio</option>
+                      {brands.map((b) => (
+                        <option key={b.slug} value={b.name}>
+                          {b.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                <div>
+                  <label htmlFor="message" className="mb-2 block text-[13px] font-medium text-ink">
+                    Message
+                  </label>
+                  <textarea
+                    id="message"
+                    required
+                    rows={5}
+                    value={form.message}
+                    onChange={update("message")}
+                    className={`${field} resize-y`}
+                    placeholder="Tell us a bit about what you're looking for."
+                  />
+                </div>
+
+                <button type="submit" className="btn-primary w-full sm:w-auto">
+                  Send enquiry <ArrowUpRight className="h-4 w-4" />
+                </button>
+                <p className="text-xs text-muted-ink">
+                  This opens your email client with the message pre-filled, addressed to {EMAIL}.
+                </p>
+              </form>
+            </div>
+          </Reveal>
+
+          {/* Details */}
+          <div className="space-y-6">
+            <Reveal delay={100} className="card-surface p-7 md:p-8">
+              <MapPin className="h-5 w-5 text-brand" />
+              <h3 className="mt-4 text-lg font-bold text-ink">Where we are</h3>
+              <p className="prose-body mt-2">
+                ENP Brands
+                <br />
+                Beirut, Lebanon
+              </p>
+            </Reveal>
+
+            <Reveal delay={160} className="card-surface p-7 md:p-8">
+              <Mail className="h-5 w-5 text-brand" />
+              <h3 className="mt-4 text-lg font-bold text-ink">Email</h3>
+              <a
+                href={`mailto:${EMAIL}`}
+                className="link-underline mt-2 inline-block text-base font-medium text-ink"
+              >
+                {EMAIL}
+              </a>
+            </Reveal>
+
+            <Reveal delay={220} className="card-surface p-7 md:p-8">
+              <Store className="h-5 w-5 text-brand" />
+              <h3 className="mt-4 text-lg font-bold text-ink">Our consumer store</h3>
+              <p className="prose-body mt-2">Shop the portfolio direct at our own retail storefront.</p>
+              <a
+                href="https://mibebe.store/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-quiet mt-4"
+              >
+                mibebe.store <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </Reveal>
+
+            <Reveal delay={280} className="card-surface p-7 md:p-8">
+              <Instagram className="h-5 w-5 text-brand" />
+              <h3 className="mt-4 text-lg font-bold text-ink">Follow along</h3>
+              <a
+                href="https://www.instagram.com/mibebe.lb/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-quiet mt-3"
+              >
+                @mibebe.lb <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </Reveal>
           </div>
         </div>
       </section>
-      
-      <Footer />
-    </div>
+    </PageLayout>
   );
 };
 

@@ -1,0 +1,64 @@
+import React from "react";
+import { ImageIcon } from "lucide-react";
+
+interface MediaProps {
+  /** Pass null to render a labelled placeholder slot. */
+  src?: string | null;
+  alt: string;
+  /** Text shown inside the placeholder so it's obvious what belongs here. */
+  label?: string;
+  /** Tailwind aspect utility, e.g. "aspect-[4/3]". */
+  ratio?: string;
+  className?: string;
+  imgClassName?: string;
+  /** Applies object-contain with padding — for logos on light panels. */
+  contain?: boolean;
+  loading?: "lazy" | "eager";
+}
+
+/**
+ * Every image on the site goes through here so that missing artwork degrades
+ * into an obvious, on-brand slot instead of a broken image.
+ */
+const Media: React.FC<MediaProps> = ({
+  src,
+  alt,
+  label,
+  ratio = "aspect-[4/3]",
+  className = "",
+  imgClassName = "",
+  contain = false,
+  loading = "lazy",
+}) => {
+  if (!src) {
+    return (
+      <div
+        className={`placeholder-hatch relative flex items-center justify-center overflow-hidden rounded-2xl border border-line ${ratio} ${className}`}
+        role="img"
+        aria-label={`${alt} — image placeholder`}
+      >
+        <div className="flex flex-col items-center gap-2 px-4 text-center">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-paper text-muted-ink shadow-sm">
+            <ImageIcon className="h-4 w-4" />
+          </span>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-ink">
+            {label ?? alt}
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`relative overflow-hidden rounded-2xl bg-mist ${ratio} ${className}`}>
+      <img
+        src={src}
+        alt={alt}
+        loading={loading}
+        className={`h-full w-full ${contain ? "object-contain p-6" : "object-cover"} ${imgClassName}`}
+      />
+    </div>
+  );
+};
+
+export default Media;

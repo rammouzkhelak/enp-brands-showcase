@@ -1,221 +1,260 @@
-import React, { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import HamburgerMenu from "../components/HamburgerMenu";
-import CircularButton from "../components/CircularButton";
-import ScrollCarousel from "../components/ScrollCarousel";
-import Footer from "../components/Footer";
+import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import PageLayout from "../components/PageLayout";
+import Reveal from "../components/Reveal";
+import Media from "../components/Media";
+import { brands } from "../data/brands";
 
-const About: React.FC = () => {
-  const navigate = useNavigate();
-  
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+const principles = [
+  {
+    title: "Safety before everything",
+    body: "Every brand we take on has to stand behind its own testing and certification. Car seats, carriers, bottles and bikes are not categories where you compromise, so we don't represent brands that treat them that way.",
+  },
+  {
+    title: "Brands with a real point of view",
+    body: "We look for names with a genuine reason to exist — a method, an invention, a manufacturing heritage. A brand that only competes on price has nothing for us to build on locally.",
+  },
+  {
+    title: "Range, not one-offs",
+    body: "We prefer complete systems: a feeding range that follows a child from breast to cup, a car seat ladder that covers 40cm to 150cm. It gives retailers a story to tell and parents a reason to stay.",
+  },
+  {
+    title: "Long relationships",
+    body: "Distribution works when both sides are still there in five years. We invest in brands we intend to keep, and we work with retailers the same way.",
+  },
+];
 
-  // Sample images for carousels - you can replace with actual brand images
-  const carouselImages1 = [
-    "/lovable-uploads/6cd66727-48bb-40cf-a586-82b68fa5d1fe.png",
-    "/lovable-uploads/9f976a2b-ac9a-4a4f-b977-9cd4ab090c6e.png",
-    "/lovable-uploads/9a73e0e4-4d3c-4265-bb45-b431ae53f09b.png",
-    "/lovable-uploads/fff7021e-a66f-4398-8b9e-6e638c4c72e3.png"
-  ];
+const services = [
+  {
+    n: "01",
+    title: "Market entry",
+    body: "Assortment planning, pricing strategy and channel mapping before a single container ships.",
+  },
+  {
+    n: "02",
+    title: "Import & warehousing",
+    body: "Sourcing, freight, customs clearance, storage and order fulfilment handled in-house.",
+  },
+  {
+    n: "03",
+    title: "Retail activation",
+    body: "Listing, merchandising, planogram support, sampling and in-store training for staff who sell the product.",
+  },
+  {
+    n: "04",
+    title: "Marketing & content",
+    body: "Localised campaigns, social content, influencer and community work built around each brand's own identity.",
+  },
+  {
+    n: "05",
+    title: "Digital retail",
+    body: "Marketplace and D2C presence, including our own consumer storefront at mibebe.store.",
+  },
+  {
+    n: "06",
+    title: "Service & compliance",
+    body: "Warranty administration, spare parts, product registration, recall handling and customer support.",
+  },
+];
 
-  const carouselImages2 = [
-    "/lovable-uploads/a3eef069-8728-4faf-a91b-07add9b3134e.png",
-    "/lovable-uploads/8ede48e7-2afc-4717-a209-6ad2831b996d.png",
-    "/lovable-uploads/1d85af8f-4c2f-4226-8cdf-a0f2154e2174.png",
-    "/lovable-uploads/d54656d5-b796-4a73-bce3-295fb5ed91a5.png"
-  ];
-
-  return (
-    <div className="min-h-screen bg-background">
-      <HamburgerMenu />
-      
-      {/* About Section */}
-      <section className="pt-32 pb-4 bg-background">
-        <div className="container mx-auto px-6 text-left md:text-center">
-          <p className="text-sm uppercase tracking-wider text-corporate-medium mb-4">ABOUT</p>
-          <h1 className="text-4xl md:text-6xl font-bold text-corporate-dark mb-4 max-w-5xl md:mx-auto leading-tight">
-            Building trusted family brands is what we do
+const About: React.FC = () => (
+  <PageLayout
+    title="About — ENP Brands"
+    description="ENP Brands is a family and children's products distributor representing Infantino, Vital Baby, Huffy, CAM, Baby Trend and Headu."
+  >
+    {/* ------------------------------------------------------------ Page head */}
+    <section className="bg-sand pt-[72px]">
+      <div className="shell py-16 md:py-24">
+        <Reveal>
+          <p className="eyebrow">About us</p>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 className="display-lg mt-5 max-w-4xl text-ink">
+            We build the bridge between international family brands and the families here.
           </h1>
-          <p className="text-lg text-corporate-medium max-w-4xl md:mx-auto leading-relaxed">
-            ENP Brands manages internationally recognized family and children's product brands. We combine global innovation with local market knowledge to deliver quality solutions that families trust and love.
+        </Reveal>
+        <Reveal delay={160}>
+          <p className="lede mt-7 max-w-2xl">
+            ENP Brands — Entertainment &amp; Nursery Products — represents and distributes six
+            established international brands across baby gear, feeding, education and outdoor play.
+            We handle everything between the factory and the shelf.
           </p>
+        </Reveal>
+      </div>
+
+      <Reveal>
+        <div className="shell pb-16 md:pb-24">
+          <Media
+            src="/lovable-uploads/c6ee9e99-b8e3-4e3d-8036-453f2ebe9c93.png"
+            alt="A parent and baby outdoors"
+            label="Company hero image"
+            ratio="aspect-[16/9] md:aspect-[21/9]"
+            loading="eager"
+          />
         </div>
-      </section>
+      </Reveal>
+    </section>
 
-      {/* First Carousel Section */}
-      <section className="py-6 bg-white overflow-hidden">
-        <ScrollCarousel 
-          images={carouselImages1} 
-          direction="right"
-          className="py-6"
-        />
-      </section>
-
-      {/* What We Look For Section */}
-      <section className="py-4 bg-background">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-corporate-dark mb-4">What we focus on</h2>
-          <p className="text-lg text-corporate-medium max-w-4xl mx-auto mb-8 leading-relaxed">
-            We work with family and children's brands that improve development, safety, and everyday life.
+    {/* -------------------------------------------------------------- Our story */}
+    <section className="section">
+      <div className="shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <Reveal>
+          <p className="eyebrow">Our story</p>
+          <h2 className="display-md mt-4 text-ink">Distribution done properly.</h2>
+        </Reveal>
+        <Reveal delay={120} className="space-y-5">
+          <p className="prose-body text-base">
+            A great product doesn't travel on its own. It needs someone on the ground who understands
+            what parents here actually buy, what retailers here actually stock, and what a brand's
+            owners in San Diego, Milan or Ohio expect of the people carrying their name.
           </p>
-          
-          <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {/* Beauty & Wellness Brands */}
-            <div className="bg-white p-8 border-4 border-corporate-dark">
-              <h3 className="text-xl font-bold text-corporate-dark mb-4">
-                Learning & Development Products
-              </h3>
-              <p className="text-corporate-medium leading-relaxed">
-                Educational toys and learning tools that help children grow through play and creative activities.
-              </p>
-            </div>
-
-            {/* Commerce & Enabling Technologies */}
-            <div className="bg-white p-8 border-4 border-corporate-dark">
-              <h3 className="text-xl font-bold text-corporate-dark mb-4">
-                Family Safety & Recreation
-              </h3>
-              <p className="text-corporate-medium leading-relaxed">
-                Baby care products and outdoor recreation items that keep families safe while having fun together.
-              </p>
-            </div>
-
-            {/* B2B/Enterprise Technologies */}
-            <div className="bg-white p-8 border-4 border-corporate-dark">
-              <h3 className="text-xl font-bold text-corporate-dark mb-4">
-                Smart Solutions & Creative Tools
-              </h3>
-              <p className="text-corporate-medium leading-relaxed">
-                Practical baby products and creative materials that make parenting easier while sparking children's imagination.
-              </p>
-            </div>
+          <p className="prose-body text-base">
+            That's the job we do. We take a small number of brands, learn them properly, and build
+            them out across every channel that matters — specialist baby retail, pharmacies, modern
+            trade, department stores and online. We hold the stock, we service the accounts, we run
+            the campaigns, and we answer the phone when a customer needs a spare part three years
+            later.
+          </p>
+          <p className="prose-body text-base">
+            The portfolio deliberately covers the whole arc of childhood: the first bottle, the first
+            car seat, the first puzzle, the first bicycle. It means a retailer can build an entire
+            department out of our range, and it means we're useful to a family for a decade rather
+            than a season.
+          </p>
+          <div className="pt-3">
+            <Link to="/portfolio" className="btn-quiet">
+              See the brands we carry <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
+        </Reveal>
+      </div>
+    </section>
+
+    {/* ------------------------------------------------------------- Principles */}
+    <section className="section-tight bg-mist">
+      <div className="shell">
+        <Reveal>
+          <p className="eyebrow">What we look for</p>
+          <h2 className="display-md mt-4 max-w-2xl text-ink">
+            The filter every brand has to pass.
+          </h2>
+        </Reveal>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {principles.map((p, i) => (
+            <Reveal key={p.title} delay={i * 80} className="card-surface h-full p-8">
+              <h3 className="display-sm font-extrabold text-ink">{p.title}</h3>
+              <p className="prose-body mt-3">{p.body}</p>
+            </Reveal>
+          ))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* Second Carousel Section */}
-      <section className="py-6 bg-white overflow-hidden">
-        <ScrollCarousel 
-          images={carouselImages2} 
-          direction="left"
-          className="py-6"
-        />
-      </section>
+    {/* --------------------------------------------------------------- Services */}
+    <section className="section">
+      <div className="shell">
+        <Reveal className="max-w-2xl">
+          <p className="eyebrow">What we offer</p>
+          <h2 className="display-md mt-4 text-ink">
+            Everything between the factory and the shelf.
+          </h2>
+          <p className="lede mt-6">
+            Brand partners get one team covering the whole chain, rather than stitching together an
+            importer, an agency and a service centre.
+          </p>
+        </Reveal>
 
-      {/* What We Offer Section */}
-      <section className="py-6 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold text-corporate-dark mb-3">What we offer</h2>
-            <p className="text-lg text-corporate-medium max-w-4xl mx-auto leading-relaxed">
-              We support our partners with the expertise and resources needed to succeed in the family products market.
+        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+          {services.map((s, i) => (
+            <Reveal key={s.n} delay={(i % 3) * 80} className="bg-paper p-8">
+              <span className="font-display text-sm font-extrabold text-brand">{s.n}</span>
+              <h3 className="mt-4 text-lg font-bold text-ink">{s.title}</h3>
+              <p className="prose-body mt-2">{s.body}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* ------------------------------------------------------------- Brand rail */}
+    <section className="section-tight bg-ink">
+      <div className="shell">
+        <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
+              Represented by ENP
+            </p>
+            <h2 className="display-md mt-4 max-w-xl text-white">
+              Six names parents already trust.
+            </h2>
+          </div>
+          <Link
+            to="/portfolio"
+            className="btn shrink-0 rounded-full border border-white/20 px-6 text-white hover:bg-white/10"
+          >
+            Open the portfolio <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Reveal>
+
+        <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          {brands.map((brand, i) => (
+            <Reveal as="li" key={brand.slug} delay={(i % 3) * 70} className="bg-ink">
+              <Link
+                to={`/portfolio/${brand.slug}`}
+                className="group flex h-full flex-col justify-between gap-8 p-8 transition-colors hover:bg-white/[0.04]"
+              >
+                <div>
+                  <span
+                    className="block h-1 w-9 rounded-full"
+                    style={{ backgroundColor: brand.color }}
+                    aria-hidden
+                  />
+                  <h3 className="mt-5 text-2xl font-extrabold text-white">{brand.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/50">{brand.tagline}</p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white/70 transition-colors group-hover:text-white">
+                  {brand.origin} <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    {/* -------------------------------------------------------------------- CTA */}
+    <section className="section-tight">
+      <div className="shell grid gap-6 md:grid-cols-2">
+        <Reveal className="card-surface flex flex-col justify-between gap-8 p-8 md:p-10">
+          <div>
+            <h2 className="display-sm font-extrabold text-ink">Bring your brand to the region</h2>
+            <p className="prose-body mt-3">
+              Tell us about your range and the markets you want to reach. We'll come back with an
+              honest read on the opportunity.
             </p>
           </div>
+          <Link to="/contact" className="btn-primary self-start">
+            Talk to us <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Reveal>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {/* Item 1 */}
-            <div className="text-center">
-              <div className="w-20 h-20 bg-corporate-dark rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-6">
-                1
-              </div>
-              <h3 className="text-xl font-bold text-corporate-dark mb-4">
-                Strong understanding of family product markets and what customers want
-              </h3>
-            </div>
-
-            {/* Item 2 */}
-            <div className="text-center">
-              <div className="w-20 h-20 bg-corporate-dark rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-6">
-                2
-              </div>
-              <h3 className="text-xl font-bold text-corporate-dark mb-4">
-                Complete brand support and marketing assistance across all channels
-              </h3>
-            </div>
-
-            {/* Item 3 */}
-            <div className="text-center">
-              <div className="w-20 h-20 bg-corporate-dark rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-6">
-                3
-              </div>
-              <h3 className="text-xl font-bold text-corporate-dark mb-4">
-                Experience with international brands and local market needs
-              </h3>
-            </div>
-
+        <Reveal delay={100} className="card-surface flex flex-col justify-between gap-8 p-8 md:p-10">
+          <div>
+            <h2 className="display-sm font-extrabold text-ink">Stock our brands</h2>
+            <p className="prose-body mt-3">
+              Retail, pharmacy and e-commerce partners: request the current catalogue and trade terms
+              for any brand in the portfolio.
+            </p>
           </div>
-          
-          {/* Centered bottom row with items 4 and 5 */}
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mt-8">
-            {/* Item 4 */}
-            <div className="text-center">
-              <div className="w-20 h-20 bg-corporate-dark rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-6">
-                4
-              </div>
-              <h3 className="text-xl font-bold text-corporate-dark mb-4">
-                Full distribution support from import to retail assistance
-              </h3>
-            </div>
-
-            {/* Item 5 */}
-            <div className="text-center">
-              <div className="w-20 h-20 bg-corporate-dark rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-6">
-                5
-              </div>
-              <h3 className="text-xl font-bold text-corporate-dark mb-4">
-                Quality control and customer service across all our product lines
-              </h3>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Team and Portfolio Section */}
-      <section className="py-6 bg-background">
-        <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto">
-            {/* Contact Us Card */}
-            <div className="relative bg-white border-4 border-corporate-dark h-64">
-              <div className="p-8 h-full flex flex-col">
-                <h2 className="text-2xl md:text-3xl font-bold text-corporate-dark mb-4">Contact Us</h2>
-                <p className="text-base text-corporate-medium leading-relaxed flex-1">
-                  Interested in partnering with established family brands? Let's talk about growing your business together.
-                </p>
-              </div>
-              <div className="absolute -bottom-6 -right-6">
-                <CircularButton 
-                  text="GET IN TOUCH • GET IN TOUCH • " 
-                  onClick={() => navigate('/contact')}
-                  className="text-corporate-dark scale-75"
-                />
-              </div>
-            </div>
-
-            {/* Portfolio Card */}
-            <div className="relative bg-white border-4 border-corporate-dark h-64">
-              <div className="p-8 h-full flex flex-col">
-                <h2 className="text-2xl md:text-3xl font-bold text-corporate-dark mb-4">Our Portfolio</h2>
-                <p className="text-base text-corporate-medium leading-relaxed flex-1">
-                  See our collection of trusted international brands in family and children's products.
-                </p>
-              </div>
-              <div className="absolute -bottom-6 -right-6">
-                <CircularButton 
-                  text="VIEW OUR PORTFOLIO • VIEW OUR PORTFOLIO • " 
-                  onClick={() => navigate('/portfolio')}
-                  className="text-corporate-dark scale-75"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
-  );
-};
+          <Link to="/contact" className="btn-ghost self-start">
+            Request the catalogue
+          </Link>
+        </Reveal>
+      </div>
+    </section>
+  </PageLayout>
+);
 
 export default About;

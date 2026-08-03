@@ -1,164 +1,145 @@
-import React, { useEffect } from "react";
-import HamburgerMenu from "../components/HamburgerMenu";
-import Footer from "../components/Footer";
-import CircularButton from "../components/CircularButton";
-import { ExternalLink } from "lucide-react";
+import React, { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import PageLayout from "../components/PageLayout";
+import Reveal from "../components/Reveal";
+import BrandCard from "../components/BrandCard";
+import { brands, categories } from "../data/brands";
+
+const ALL = "All brands";
 
 const Portfolio: React.FC = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  const [filter, setFilter] = useState<string>(ALL);
 
-  const scrollToSection = (brandId: string) => {
-    const element = document.getElementById(brandId);
-    if (element) {
-      element.scrollIntoView({ 
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }
-  };
+  const filters = useMemo(() => [ALL, ...categories.map((c) => c.title)], []);
 
-  const brands = [
-    {
-      id: "infantino",
-      name: "Infantino",
-      description: "Innovative baby products designed to grow with your child and support developmental milestones. From carriers to toys, we create solutions that make parenting easier and more enjoyable.",
-      focus: "Child Development, Safety, Innovation",
-      collections: ["Carrier", "Gear", "Bath", "Teether", "Toys"],
-      imageUrl: "/lovable-uploads/b4f9da2a-2872-474e-9f22-0f7ea540e892.png",
-      url: "https://mibebe.store/pages/infantino"
-    },
-    {
-      id: "vitalbaby",
-      name: "Vitalbaby", 
-      description: "Premium feeding solutions and baby care products for health-conscious parents. Our products combine functionality with safety to support your baby's nutritional journey.",
-      focus: "Nutrition, Wellness, Premium Quality",
-      collections: ["Nurture", "Protect", "Nourish", "Hydrate"],
-      imageUrl: "/lovable-uploads/f8b16008-fcd4-42c5-a7b8-13cf2338ad40.png",
-      url: "https://mibebe.store/pages/vitalbaby"
-    },
-    {
-      id: "headu",
-      name: "Headu",
-      description: "Educational games and toys that make learning fun and engaging for children. We believe in the power of play-based learning to develop crucial skills.",
-      focus: "Education, Cognitive Development, Play-Based Learning",
-      collections: [],
-      imageUrl: "/lovable-uploads/d88170b8-87bd-4c39-bd45-78f3ace9680f.png",
-      url: "https://mibebe.store/pages/headu"
-    },
-    {
-      id: "huffy",
-      name: "Huffy",
-      description: "Bicycles and outdoor equipment encouraging active lifestyles for all ages. We're committed to getting families outside and moving together.",
-      focus: "Active Living, Outdoor Recreation, Family Fun",
-      collections: [],
-      imageUrl: "/lovable-uploads/55ca8a76-1213-4ee1-ab1f-07379a94c94b.png",
-      url: "https://mibebe.store/pages/huffy"
-    },
-    {
-      id: "multiprint",
-      name: "Multiprint",
-      description: "Creative stamping and craft products that inspire artistic expression in children. We foster creativity through hands-on activities and imaginative play.",
-      focus: "Creativity, Arts & Crafts, Self-Expression",
-      collections: [],
-      imageUrl: "/lovable-uploads/b0f33c59-1b51-4c4b-8869-5632bc527d8c.png",
-      url: "https://mibebe.store/pages/multiprint"
-    }
-  ];
+  const visible = useMemo(() => {
+    if (filter === ALL) return brands;
+    const group = categories.find((c) => c.title === filter);
+    if (!group) return brands;
+    return brands.filter((b) => group.brands.includes(b.name));
+  }, [filter]);
 
   return (
-    <div className="min-h-screen bg-background">
-      <HamburgerMenu />
-      
-      {/* Brand Navigation Circles */}
-      <section className="pt-24 pb-8 md:pt-28 md:pb-10 bg-background">
-        <div className="container mx-auto px-6">
-          <h2 className="heading-medium text-corporate-dark text-center mb-6">
-            Explore Our Brands
-          </h2>
-          <p className="body-large text-corporate-medium text-center mb-12 max-w-3xl mx-auto">
-            We work with some of your favorite brands across multiple categories, each bringing innovation and quality to their respective markets.
-          </p>
-          <div className="grid grid-cols-2 gap-6 sm:gap-8 md:flex md:justify-center md:items-center md:flex-wrap max-w-lg mx-auto md:max-w-none">
-            {brands.map((brand) => (
-              <CircularButton
-                key={brand.id}
-                text={brand.name}
-                onClick={() => scrollToSection(brand.id)}
-                imageUrl={brand.imageUrl}
-                className="hover:scale-110 transition-transform duration-300"
-              />
-            ))}
-          </div>
+    <PageLayout
+      title="Portfolio — ENP Brands"
+      description="The ENP Brands portfolio: Infantino, Vital Baby, Huffy, CAM, Baby Trend and Headu — baby gear, feeding, learning and outdoor play."
+    >
+      {/* ------------------------------------------------------------ Page head */}
+      <section className="bg-sand pt-[72px]">
+        <div className="shell py-16 md:py-24">
+          <Reveal>
+            <p className="eyebrow">Portfolio</p>
+          </Reveal>
+          <Reveal delay={80}>
+            <h1 className="display-lg mt-5 max-w-4xl text-ink">
+              Six international brands, covering childhood end to end.
+            </h1>
+          </Reveal>
+          <Reveal delay={160}>
+            <p className="lede mt-7 max-w-2xl">
+              Each brand below is a specialist in its own category, with its own heritage and its own
+              standards. Open any of them for the full story, product territories and highlights.
+            </p>
+          </Reveal>
         </div>
       </section>
 
-      {/* Brand Sections */}
-      <section className="py-8 md:py-10 bg-corporate-light">
-        <div className="container mx-auto px-6">
-          {brands.map((brand, index) => (
-            <div
-              key={brand.id}
-              id={brand.id}
-              className="mb-12 last:mb-0"
+      {/* -------------------------------------------------------------- Filters */}
+      <section className="sticky top-[72px] z-30 border-y border-line bg-paper/90 backdrop-blur-xl">
+        <div className="shell flex gap-2 overflow-x-auto py-4 no-scrollbar">
+          {filters.map((f) => (
+            <button
+              key={f}
+              type="button"
+              onClick={() => setFilter(f)}
+              aria-pressed={filter === f}
+              className={`whitespace-nowrap rounded-full border px-4 py-2 text-[13px] font-medium transition-all duration-300 ${
+                filter === f
+                  ? "border-ink bg-ink text-white"
+                  : "border-line bg-paper text-muted-ink hover:border-ink hover:text-ink"
+              }`}
             >
-              {/* Brand Content */}
-              <div className="flex-1">
-                <div className="flex items-center gap-4 mb-6">
-                  <h2 className="heading-large text-corporate-dark">{brand.name}</h2>
-                  <img 
-                    src={brand.imageUrl} 
-                    alt={brand.name}
-                    className="w-16 h-16 object-contain rounded-full"
-                  />
-                </div>
-                <p className="body-large text-corporate-medium mb-8 max-w-2xl">
-                  {brand.description}
-                </p>
-                
-                <div className="mb-8">
-                  <h4 className="heading-small text-corporate-dark mb-4">Focus Areas</h4>
-                  <p className="body-medium text-corporate-medium">{brand.focus}</p>
-                </div>
-
-                {brand.collections.length > 0 && (
-                  <div className="mb-8">
-                    <h4 className="heading-small text-corporate-dark mb-4">Collections</h4>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                      {brand.collections.map((collection) => (
-                        <div
-                          key={collection}
-                          className="bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300"
-                        >
-                          <p className="text-sm font-medium text-corporate-dark text-center">
-                            {collection}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div className="flex justify-start">
-                  <a 
-                    href={brand.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-corporate-accent hover:text-corporate-dark transition-colors duration-300"
-                  >
-                    <span className="font-medium">Explore Brand</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                </div>
-              </div>
-            </div>
+              {f}
+            </button>
           ))}
         </div>
       </section>
-      
-      <Footer />
-    </div>
+
+      {/* ---------------------------------------------------------- Brand grid */}
+      <section className="section-tight">
+        <div className="shell">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {visible.map((brand, i) => (
+              <Reveal key={brand.slug} delay={(i % 3) * 80}>
+                <BrandCard brand={brand} />
+              </Reveal>
+            ))}
+          </div>
+
+          {visible.length === 0 && (
+            <p className="prose-body py-16 text-center">No brands in this territory yet.</p>
+          )}
+        </div>
+      </section>
+
+      {/* ----------------------------------------------------------- Index list */}
+      <section className="section-tight bg-mist">
+        <div className="shell">
+          <Reveal>
+            <p className="eyebrow">At a glance</p>
+            <h2 className="display-md mt-4 max-w-2xl text-ink">The portfolio in one table.</h2>
+          </Reveal>
+
+          <Reveal delay={100} className="mt-10 overflow-x-auto">
+            <table className="w-full min-w-[640px] border-separate border-spacing-0 text-left">
+              <thead>
+                <tr className="text-[11px] uppercase tracking-[0.14em] text-muted-ink">
+                  <th className="border-b border-line pb-4 pr-4 font-semibold">Brand</th>
+                  <th className="border-b border-line pb-4 pr-4 font-semibold">Origin</th>
+                  <th className="border-b border-line pb-4 pr-4 font-semibold">Since</th>
+                  <th className="border-b border-line pb-4 pr-4 font-semibold">Specialism</th>
+                  <th className="border-b border-line pb-4 font-semibold" />
+                </tr>
+              </thead>
+              <tbody>
+                {brands.map((brand) => (
+                  <tr key={brand.slug} className="group align-top">
+                    <td className="border-b border-line py-5 pr-4">
+                      <div className="flex items-center gap-3">
+                        <span
+                          className="h-2.5 w-2.5 shrink-0 rounded-full"
+                          style={{ backgroundColor: brand.color }}
+                          aria-hidden
+                        />
+                        <span className="font-display font-extrabold text-ink">{brand.name}</span>
+                      </div>
+                    </td>
+                    <td className="border-b border-line py-5 pr-4 text-sm text-muted-ink">
+                      {brand.origin}
+                    </td>
+                    <td className="border-b border-line py-5 pr-4 text-sm text-muted-ink">
+                      {brand.founded}
+                    </td>
+                    <td className="border-b border-line py-5 pr-4 text-sm text-muted-ink">
+                      {brand.categories.slice(0, 2).join(" · ")}
+                    </td>
+                    <td className="border-b border-line py-5 text-right">
+                      <Link
+                        to={`/portfolio/${brand.slug}`}
+                        className="btn-quiet text-[13px] opacity-60 transition-opacity group-hover:opacity-100"
+                      >
+                        Open <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Reveal>
+        </div>
+      </section>
+    </PageLayout>
   );
 };
 
