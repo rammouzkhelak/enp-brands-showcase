@@ -118,12 +118,14 @@ also flags every placeholder value still needing real ENP data with `⚠️`:
 
 - The `500+ SKUs` stat
 - Every year in `journey`
-- `SOCIAL` currently holds Instagram only, pointing at **@mibebe.lb** — not an ENP
-  account. Swap it, or add rows as the other networks go live; `DarkFooter` and `Contact`
-  keep the full icon map so adding one back is a one-line data change.
 
-`PHONE` is a single constant used for the landline, the `tel:` link and the `wa.me` link,
-because one number serves all three.
+`SOCIAL` holds Instagram only, pointing at **@mibebe.lb** — Mibebe is ENP's
+direct-to-consumer arm and that is the live audience-facing account, so it is deliberate,
+not a placeholder. `DarkFooter` and `Contact` keep the full icon map, so adding a network
+back is a one-line data change.
+
+`PHONE` is a single constant used for the displayed number, the `tel:` link and the
+`wa.me` link, because one number serves all three.
 
 ## Images
 

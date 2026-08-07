@@ -18,7 +18,6 @@
  *     verifiable from `brands.ts` or standard ENP copy.
  *       · The `500+ SKUs` stat
  *       · Every year in `journey` (ENP's real founding/expansion dates unknown)
- *       · The Instagram link points at @mibebe.lb, not an ENP account
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -30,12 +29,17 @@ export const EMAIL = "info@enp-brands.com";
  * The one number. It is both the landline and the WhatsApp line, so the site
  * shows it once rather than splitting phone and WhatsApp into two rows.
  */
-export const PHONE = "+961 944 452";
+export const PHONE = "+961 78 944 452";
 
 /** Strips spaces so a display number can be used in `tel:` / `wa.me` links. */
 export const dial = (n: string) => n.replace(/[^\d+]/g, "");
 
-/** Instagram only for now — add rows here as the other accounts go live. */
+/**
+ * Instagram only for now — add rows here as the other accounts go live.
+ *
+ * It points at @mibebe.lb on purpose: Mibebe is ENP's direct-to-consumer arm,
+ * and it is the live audience-facing account. Not a placeholder.
+ */
 export const SOCIAL = [
   { name: "Instagram", url: "https://www.instagram.com/mibebe.lb/", icon: "instagram" },
 ] as const;
