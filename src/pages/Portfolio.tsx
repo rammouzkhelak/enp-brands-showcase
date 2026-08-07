@@ -1,26 +1,20 @@
-import React, { useMemo, useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import PageLayout from "../components/PageLayout";
 import PageHead from "../components/dark/PageHead";
 import Reveal from "../components/Reveal";
 import BrandCard from "../components/BrandCard";
-import { brands, categories } from "../data/brands";
+import { brands } from "../data/brands";
 
-const ALL = "All brands";
-
+/**
+ * Portfolio — the six brands, then the same six as a scannable table.
+ *
+ * There is no category filter. Six cards fit on one screen, so filtering them
+ * hid content without saving a scroll. The territories still drive the footer
+ * and the home page; they just aren't a control here.
+ */
 const Portfolio: React.FC = () => {
-  const [filter, setFilter] = useState<string>(ALL);
-
-  const filters = useMemo(() => [ALL, ...categories.map((c) => c.title)], []);
-
-  const visible = useMemo(() => {
-    if (filter === ALL) return brands;
-    const group = categories.find((c) => c.title === filter);
-    if (!group) return brands;
-    return brands.filter((b) => group.brands.includes(b.name));
-  }, [filter]);
-
   return (
     <PageLayout
       title="Portfolio — ENP Brands"
@@ -32,41 +26,16 @@ const Portfolio: React.FC = () => {
         lede="Each brand below is a specialist in its own category, with its own heritage and its own standards. Open any of them for the full story, product territories and highlights."
       />
 
-      {/* -------------------------------------------------------------- Filters */}
-      <section className="sticky top-[60px] z-30 border-y border-white/[0.08] bg-[rgb(10,10,10)]/90 backdrop-blur-md">
-        <div className="d-shell flex gap-2 overflow-x-auto py-4 no-scrollbar">
-          {filters.map((f) => (
-            <button
-              key={f}
-              type="button"
-              onClick={() => setFilter(f)}
-              aria-pressed={filter === f}
-              className={`whitespace-nowrap rounded-full border px-4 py-2 text-[13px] font-medium transition-all duration-300 ${
-                filter === f
-                  ? "border-[rgb(var(--d-accent-edge))] bg-[color:rgb(var(--d-accent)/0.12)] text-[rgb(var(--d-accent-bright))]"
-                  : "border-white/12 text-white/55 hover:border-white/30 hover:text-white"
-              }`}
-            >
-              {f}
-            </button>
-          ))}
-        </div>
-      </section>
-
       {/* ---------------------------------------------------------- Brand grid */}
-      <section className="py-16 md:py-20">
+      <section className="border-t border-white/[0.06] py-16 md:py-20">
         <div className="d-shell">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visible.map((brand, i) => (
+            {brands.map((brand, i) => (
               <Reveal key={brand.slug} delay={(i % 3) * 80}>
                 <BrandCard brand={brand} />
               </Reveal>
             ))}
           </div>
-
-          {visible.length === 0 && (
-            <p className="py-16 text-center text-white/50">No brands in this territory yet.</p>
-          )}
         </div>
       </section>
 

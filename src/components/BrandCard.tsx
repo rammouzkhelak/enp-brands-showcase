@@ -15,11 +15,16 @@ export const foundedYear = (founded: string) => founded.match(/\b(1[89]\d{2}|20\
 
 /**
  * Portfolio card — the richer sibling of `dark/ShowcaseCard`, carrying origin,
- * founding year and category pills as well as the image and summary.
+ * founding year and category pills as well as the logo and summary.
  *
- * The brand's own accent colour sits as a rule across the top of the image
- * well; it is the one place on the dark site where a non-gold colour appears,
- * and it is what keeps six cards from reading as identical.
+ * The well shows the brand's logo on a white plate, not lifestyle photography:
+ * the portfolio is a list of who we carry, and a mark identifies a brand faster
+ * than a stock photo of a product in use. Plate because the marks are drawn for
+ * light backgrounds — Vital Baby's navy one is invisible on near-black.
+ *
+ * The brand's own accent colour sits as a rule across the top of that well; it
+ * is the one place on the site where a non-accent colour appears, and it is
+ * what keeps six cards from reading as identical.
  */
 const BrandCard: React.FC<BrandCardProps> = ({ brand, size = "default" }) => (
   <Link
@@ -28,10 +33,12 @@ const BrandCard: React.FC<BrandCardProps> = ({ brand, size = "default" }) => (
   >
     <div className="relative overflow-hidden">
       <Media
-        src={brand.cover}
-        alt={`${brand.name} products`}
-        label={`${brand.name} image`}
+        src={brand.logo}
+        alt={`${brand.name} logo`}
+        label={`${brand.name} logo`}
         ratio={size === "large" ? "aspect-[16/10]" : "aspect-[4/3]"}
+        contain
+        surfaceClassName="bg-white"
         className="rounded-none border-0"
         imgClassName="transition-transform duration-700 group-hover:scale-[1.06]"
       />
