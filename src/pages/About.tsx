@@ -47,9 +47,9 @@ const About: React.FC = () => (
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-5">
           {stats.map((stat, i) => (
-            <Reveal key={stat.label} delay={(i % 6) * 70}>
+            <Reveal key={stat.label} delay={(i % 5) * 70}>
               <StatCard {...stat} />
             </Reveal>
           ))}
@@ -62,14 +62,14 @@ const About: React.FC = () => (
       <div className="d-shell grid items-start gap-16 lg:grid-cols-2">
         <div>
           <Reveal>
-            <p className="text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(200,150,62)]">
+            <p className="text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(var(--d-accent))]">
               {whoWeAre.eyebrow}
             </p>
           </Reveal>
           <Reveal delay={80}>
             <h2 className="mt-4 text-[clamp(2rem,4vw,56px)] font-semibold leading-[1.1] tracking-[-1.68px] text-white">
               {whoWeAre.headline[0]}{" "}
-              <span className="text-[rgb(245,158,11)]">{whoWeAre.headline[1]}</span>
+              <span className="text-[rgb(var(--d-accent-alt))]">{whoWeAre.headline[1]}</span>
             </h2>
           </Reveal>
 
@@ -82,11 +82,11 @@ const About: React.FC = () => (
           {/* Pull-quote — same string as the Mission panel below. Both read from
               MISSION in site.ts so the two can't drift apart. */}
           <Reveal delay={280}>
-            <blockquote className="mt-8 border-l-2 border-[rgb(200,150,62)] pl-6">
+            <blockquote className="mt-8 border-l-2 border-[rgb(var(--d-accent))] pl-6">
               <p className="text-base italic leading-[28.8px] tracking-[-0.16px] text-white/70">
                 &ldquo;{whoWeAre.quote}&rdquo;
               </p>
-              <footer className="mt-3 text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(200,150,62)]">
+              <footer className="mt-3 text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(var(--d-accent))]">
                 {whoWeAre.quoteLabel}
               </footer>
             </blockquote>
@@ -110,7 +110,7 @@ const About: React.FC = () => (
                     "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 55%)",
                 }}
               />
-              <p className="absolute bottom-6 left-6 text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(200,150,62)]">
+              <p className="absolute bottom-6 left-6 text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(var(--d-accent))]">
                 {whoWeAre.badge}
               </p>
             </div>
@@ -118,7 +118,7 @@ const About: React.FC = () => (
 
           <Reveal delay={200}>
             <div className="d-card mt-6 rounded-3xl p-6">
-              <p className="text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(200,150,62)]">
+              <p className="text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(var(--d-accent))]">
                 {whoWeAre.partnersLabel}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -144,23 +144,23 @@ const About: React.FC = () => (
               <div
                 className="h-full rounded-[32px] p-10 text-center"
                 style={{
-                  backgroundColor: "rgba(200, 150, 62, 0.05)",
+                  backgroundColor: "rgb(var(--d-accent) / 0.05)",
                   border: "1px solid rgba(255, 255, 255, 0.08)",
                 }}
               >
                 <span
                   className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full"
                   style={{
-                    backgroundColor: "rgba(200, 150, 62, 0.1)",
-                    border: "1px solid rgba(200, 150, 62, 0.2)",
+                    backgroundColor: "rgb(var(--d-accent) / 0.1)",
+                    border: "1px solid rgb(var(--d-accent) / 0.2)",
                     boxShadow:
-                      "0 10px 15px -3px rgba(200, 150, 62, 0.15), 0 4px 6px -4px rgba(200, 150, 62, 0.15)",
+                      "0 10px 15px -3px rgb(var(--d-accent) / 0.15), 0 4px 6px -4px rgb(var(--d-accent) / 0.15)",
                   }}
                 >
-                  <Icon className="h-5 w-5 text-[rgb(200,150,62)]" />
+                  <Icon className="h-5 w-5 text-[rgb(var(--d-accent))]" />
                 </span>
 
-                <p className="text-[10px] font-bold uppercase leading-[17px] tracking-[2.5px] text-[rgb(200,150,62)]">
+                <p className="text-[10px] font-bold uppercase leading-[17px] tracking-[2.5px] text-[rgb(var(--d-accent))]">
                   {panel.eyebrow}
                 </p>
 
@@ -173,7 +173,7 @@ const About: React.FC = () => (
                 {/* Gold corner tag, ruled on both sides */}
                 <div className="mt-8 flex items-center justify-center gap-3">
                   <span className="d-rule-l" aria-hidden />
-                  <span className="text-[10px] font-semibold uppercase leading-[17px] tracking-[1px] text-[rgb(200,150,62)]">
+                  <span className="text-[10px] font-semibold uppercase leading-[17px] tracking-[1px] text-[rgb(var(--d-accent))]">
                     {panel.tag}
                   </span>
                   <span className="d-rule-r" aria-hidden />
@@ -198,19 +198,19 @@ const About: React.FC = () => (
           <span
             className="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-full"
             style={{
-              backgroundColor: "rgba(200, 150, 62, 0.1)",
-              border: "1px solid rgba(200, 150, 62, 0.3)",
-              boxShadow: "0 0 30px rgba(200, 150, 62, 0.2)",
+              backgroundColor: "rgb(var(--d-accent) / 0.1)",
+              border: "1px solid rgb(var(--d-accent) / 0.3)",
+              boxShadow: "0 0 30px rgb(var(--d-accent) / 0.2)",
             }}
           >
-            <Sparkles className="h-6 w-6 text-[rgb(200,150,62)]" />
+            <Sparkles className="h-6 w-6 text-[rgb(var(--d-accent))]" />
           </span>
         </Reveal>
 
         <Reveal delay={80}>
           <h2 className="text-[clamp(2.25rem,4.5vw,60px)] font-bold leading-none tracking-[-1.5px] text-white">
             <span className="block">{aboutCta.headline[0]}</span>
-            <span className="mt-2 block text-[rgb(245,200,66)]">
+            <span className="mt-2 block text-[rgb(var(--d-accent-bright))]">
               {aboutCta.headline[1]}
               <span className="text-white">?</span>
             </span>

@@ -15,13 +15,13 @@ const Journey: React.FC = () => (
     <div className="d-shell">
       <div className="mb-16 text-center">
         <Reveal>
-          <p className="text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(200,150,62)]">
+          <p className="text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(var(--d-accent))]">
             Our journey
           </p>
         </Reveal>
         <Reveal delay={80}>
           <h2 className="mt-4 text-[clamp(2rem,4vw,56px)] font-semibold leading-[1.1] tracking-[-1.68px] text-white">
-            Our <span className="text-[rgb(245,158,11)]">Journey</span>
+            Our <span className="text-[rgb(var(--d-accent-alt))]">Journey</span>
           </h2>
         </Reveal>
         <Reveal delay={140}>
@@ -34,7 +34,7 @@ const Journey: React.FC = () => (
       <div className="relative">
         {/* The line: left edge on mobile, dead centre from md up */}
         <span
-          className="absolute bottom-0 top-0 w-px bg-[rgba(200,150,62,0.3)] max-md:left-2 md:left-1/2 md:-translate-x-1/2"
+          className="absolute bottom-0 top-0 w-px bg-[color:rgb(var(--d-accent) / 0.3)] max-md:left-2 md:left-1/2 md:-translate-x-1/2"
           aria-hidden
         />
 
@@ -52,8 +52,8 @@ const Journey: React.FC = () => (
                   className="absolute z-10 flex flex-col items-center max-md:left-2 max-md:top-6 max-md:-translate-x-1/2 md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2"
                   aria-hidden
                 >
-                  <span className="h-2 w-2 rounded-full bg-[rgb(200,150,62)] shadow-[0_0_16px_rgba(200,150,62,0.5)]" />
-                  <span className="mt-2 rounded-full bg-[rgb(10,10,10)] px-2 py-0.5 text-sm font-bold text-[rgb(200,150,62)]">
+                  <span className="h-2 w-2 rounded-full bg-[rgb(var(--d-accent))] shadow-[0_0_16px_rgb(var(--d-accent) / 0.5)]" />
+                  <span className="mt-2 rounded-full bg-[rgb(10,10,10)] px-2 py-0.5 text-sm font-bold text-[rgb(var(--d-accent))]">
                     {milestone.year}
                   </span>
                 </div>
@@ -66,7 +66,7 @@ const Journey: React.FC = () => (
                   }
                 >
                   <div className="d-card rounded-2xl p-6">
-                    <span className="inline-flex rounded-full bg-[rgba(200,150,62,0.1)] px-3 py-1 text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(200,150,62)]">
+                    <span className="inline-flex rounded-full bg-[color:rgb(var(--d-accent) / 0.1)] px-3 py-1 text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(var(--d-accent))]">
                       {milestone.badge}
                     </span>
                     <h3 className="mt-3 text-xl font-bold text-white">{milestone.title}</h3>
@@ -82,7 +82,7 @@ const Journey: React.FC = () => (
 
         {/* Closing dot */}
         <span
-          className="absolute bottom-0 h-2 w-2 rounded-full bg-[rgba(200,150,62,0.5)] max-md:left-2 max-md:-translate-x-1/2 md:left-1/2 md:-translate-x-1/2"
+          className="absolute bottom-0 h-2 w-2 rounded-full bg-[color:rgb(var(--d-accent) / 0.5)] max-md:left-2 max-md:-translate-x-1/2 md:left-1/2 md:-translate-x-1/2"
           aria-hidden
         />
       </div>

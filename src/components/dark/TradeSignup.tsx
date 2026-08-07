@@ -48,7 +48,7 @@ const TradeSignup: React.FC = () => {
         {PARTICLES.map((p) => (
           <span
             key={`${p.left}-${p.top}`}
-            className="animate-float absolute rounded-full bg-[rgb(200,150,62)]"
+            className="animate-float absolute rounded-full bg-[rgb(var(--d-accent))]"
             style={{
               left: p.left,
               top: p.top,

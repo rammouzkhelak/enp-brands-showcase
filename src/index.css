@@ -58,20 +58,34 @@
 }
 
 /*
-  Dark + gold theme, cloned from the Artists & More extraction bundle.
-  Scoped to `.enp-dark` so the light ENP pages (home, portfolio) are untouched.
-  Values below are the captured computed styles, not approximations.
+  Dark theme. Structure and every non-colour value (sizes, spacing, timings) are
+  the captured computed styles from the Artists & More extraction bundle.
+
+  The accent, however, is ENP's teal/cyan family, not the source's gold. The
+  palette is a light-background one, so the two working shades are lifted for
+  legibility on near-black; the deep teal (#00727f) is kept only for fills and
+  edges, never for text.
+
+    #00b7bd  bright cyan   → --d-accent        the workhorse: eyebrows, icons, links
+    #7ee3e7  pale cyan     → --d-accent-bright button labels, headline highlight
+    #00969e  deep teal     → --d-accent-edge   button and panel borders
+    #54beb7  mid teal      → --d-accent-alt    secondary/active state
+    #e3f8f9  ice blue      → --d-accent-pale   gradient highlight only
+
+  EVERY accent in the codebase reads these four tokens — there are no hardcoded
+  accent literals left. Re-theming the site is editing the numbers below.
 */
 @layer base {
   .enp-dark {
     --d-bg: 10 10 10;              /* rgb(10,10,10)  page */
-    --d-panel: 30 25 28;           /* rgb(30,25,28)  card surface */
+    --d-panel: 22 28 30;           /* cool charcoal card surface */
     --d-panel-flat: 20 20 20;      /* rgb(20,20,20)  faq item */
     --d-panel-deep: 12 12 12;      /* rgb(12,12,12)  values grid backdrop */
-    --d-gold: 200 150 62;          /* rgb(200,150,62) primary gold */
-    --d-gold-bright: 245 200 66;   /* rgb(245,200,66) button label */
-    --d-gold-edge: 212 160 23;     /* rgb(212,160,23) button border */
-    --d-amber: 245 158 11;         /* rgb(245,158,11)  values active */
+    --d-accent: 0 183 189;         /* #00b7bd */
+    --d-accent-bright: 126 227 231;/* #7ee3e7 */
+    --d-accent-edge: 0 150 158;    /* #00969e */
+    --d-accent-alt: 84 190 183;    /* #54beb7 */
+    --d-accent-pale: 227 248 249;  /* #e3f8f9 */
     --d-hair: 38 38 38;            /* rgb(38,38,38)   inactive corner */
   }
 }
@@ -211,8 +225,8 @@
     background-color: rgb(18, 18, 18);
     background-image: repeating-linear-gradient(
       45deg,
-      rgba(200, 150, 62, 0.14) 0,
-      rgba(200, 150, 62, 0.14) 1px,
+      rgb(var(--d-accent) / 0.14) 0,
+      rgb(var(--d-accent) / 0.14) 1px,
       transparent 1px,
       transparent 11px
     );
@@ -220,7 +234,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Dark + gold components (Artists & More clone). All scoped under `.enp-dark`.
+   Dark theme components (Artists & More clone, ENP accent). All scoped under `.enp-dark`.
    --------------------------------------------------------------------------- */
 @layer components {
   .enp-dark {
@@ -247,7 +261,7 @@
     font-size: 12px;
     line-height: 16px;
     letter-spacing: 3px;
-    color: rgb(var(--d-gold));
+    color: rgb(var(--d-accent));
   }
 
   /* 30px at 390 → 96px at 1440, matching the captured mobile and desktop
@@ -259,14 +273,14 @@
     letter-spacing: -0.025em;
   }
 
-  /* Gold → cream gradient text fill used on both hero headlines. */
+  /* Teal → ice gradient text fill used on the hero headlines. */
   .d-h1-fill {
     background-image: linear-gradient(
       135deg,
-      rgb(212, 160, 23) 0%,
-      rgb(245, 230, 200) 45%,
-      rgb(200, 150, 62) 70%,
-      rgb(250, 240, 220) 100%
+      rgb(var(--d-accent)) 0%,
+      rgb(var(--d-accent-pale)) 45%,
+      rgb(var(--d-accent-alt)) 70%,
+      rgb(var(--d-accent-pale)) 100%
     );
     -webkit-background-clip: text;
     background-clip: text;
@@ -328,26 +342,26 @@
 
   .d-btn-outline {
     @apply d-btn;
-    color: rgb(var(--d-gold-bright));
-    border: 1px solid rgb(var(--d-gold-edge));
-    box-shadow: 0 0 15px rgba(212, 160, 23, 0.15);
+    color: rgb(var(--d-accent-bright));
+    border: 1px solid rgb(var(--d-accent-edge));
+    box-shadow: 0 0 15px rgb(var(--d-accent-edge) / 0.15);
   }
 
   .d-btn-outline:hover {
-    background-color: rgba(200, 150, 62, 0.12);
-    box-shadow: 0 0 24px rgba(212, 160, 23, 0.3);
+    background-color: rgb(var(--d-accent) / 0.12);
+    box-shadow: 0 0 24px rgb(var(--d-accent-edge) / 0.3);
   }
 
   .d-btn-solid {
     @apply d-btn;
-    color: rgb(var(--d-gold-bright));
-    background-color: rgba(200, 150, 62, 0.1);
-    border: 1px solid rgb(var(--d-gold-edge));
-    box-shadow: 0 10px 15px -3px rgba(200, 150, 62, 0.2), 0 4px 6px -4px rgba(200, 150, 62, 0.2);
+    color: rgb(var(--d-accent-bright));
+    background-color: rgb(var(--d-accent) / 0.1);
+    border: 1px solid rgb(var(--d-accent-edge));
+    box-shadow: 0 10px 15px -3px rgb(var(--d-accent) / 0.2), 0 4px 6px -4px rgb(var(--d-accent) / 0.2);
   }
 
   .d-btn-solid:hover {
-    background-color: rgba(200, 150, 62, 0.2);
+    background-color: rgb(var(--d-accent) / 0.2);
   }
 
   /* ---- Surfaces ---- */
@@ -375,11 +389,11 @@
   }
 
   .d-rule-l {
-    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgb(var(--d-gold)));
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgb(var(--d-accent)));
   }
 
   .d-rule-r {
-    background-image: linear-gradient(to left, rgba(0, 0, 0, 0), rgb(var(--d-gold)));
+    background-image: linear-gradient(to left, rgba(0, 0, 0, 0), rgb(var(--d-accent)));
   }
 
   /* ---- Form controls ---- */
@@ -397,7 +411,7 @@
   }
 
   .d-field:focus {
-    border-color: rgba(200, 150, 62, 0.6);
+    border-color: rgb(var(--d-accent) / 0.6);
     background-color: rgba(255, 255, 255, 0.08);
   }
 
@@ -406,7 +420,7 @@
     font-size: 10px;
     line-height: 17px;
     letter-spacing: 0.5px;
-    color: rgb(var(--d-gold));
+    color: rgb(var(--d-accent));
   }
 
   /* Select needs its own arrow — the native one is invisible on a dark field. */

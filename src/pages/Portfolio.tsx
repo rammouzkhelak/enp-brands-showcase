@@ -43,7 +43,7 @@ const Portfolio: React.FC = () => {
               aria-pressed={filter === f}
               className={`whitespace-nowrap rounded-full border px-4 py-2 text-[13px] font-medium transition-all duration-300 ${
                 filter === f
-                  ? "border-[rgb(212,160,23)] bg-[rgba(200,150,62,0.12)] text-[rgb(245,200,66)]"
+                  ? "border-[rgb(var(--d-accent-edge))] bg-[color:rgb(var(--d-accent) / 0.12)] text-[rgb(var(--d-accent-bright))]"
                   : "border-white/12 text-white/55 hover:border-white/30 hover:text-white"
               }`}
             >
@@ -114,7 +114,7 @@ const Portfolio: React.FC = () => {
                     <td className="border-b border-white/[0.07] py-5 text-right">
                       <Link
                         to={`/portfolio/${brand.slug}`}
-                        className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[rgb(200,150,62)] opacity-60 transition-opacity group-hover:opacity-100"
+                        className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[rgb(var(--d-accent))] opacity-60 transition-opacity group-hover:opacity-100"
                       >
                         Open <ArrowRight className="h-3.5 w-3.5" />
                       </Link>

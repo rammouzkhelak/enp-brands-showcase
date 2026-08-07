@@ -10,7 +10,7 @@ const NotFound = () => (
         aria-hidden
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 900px 420px at 50% 0%, rgba(200,150,62,0.13) 0%, rgba(0,0,0,0) 70%)",
+            "radial-gradient(ellipse 900px 420px at 50% 0%, rgb(var(--d-accent) / 0.13) 0%, rgba(0,0,0,0) 70%)",
         }}
       />
 

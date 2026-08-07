@@ -67,7 +67,7 @@ const CountUp: React.FC<CountUpProps> = ({ value, suffix = "", label, count = fa
       {/* tabular-nums is load-bearing: without it the digits jitter while counting. */}
       <p className="whitespace-nowrap text-3xl font-bold tabular-nums text-white sm:text-4xl lg:text-5xl">
         {display}
-        {suffix && <span className="text-[rgb(200,150,62)]">{suffix}</span>}
+        {suffix && <span className="text-[rgb(var(--d-accent))]">{suffix}</span>}
       </p>
       <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-white/50 sm:text-xs">
         {label}

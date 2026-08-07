@@ -57,7 +57,7 @@ const BrandDetail: React.FC = () => {
                 <h1 className="d-h1 d-h1-sentence mt-5 text-white">{brand.fullName ?? brand.name}</h1>
               </Reveal>
               <Reveal delay={140}>
-                <p className="mt-4 text-xl font-bold text-[rgb(200,150,62)] sm:text-2xl">
+                <p className="mt-4 text-xl font-bold text-[rgb(var(--d-accent))] sm:text-2xl">
                   {brand.tagline}
                 </p>
               </Reveal>
@@ -77,16 +77,16 @@ const BrandDetail: React.FC = () => {
             </div>
 
             <Reveal delay={160}>
-              {/* Brand logos are drawn for light backgrounds, so a real logo
-                  gets a white plate to sit on. A missing one must not — the
-                  plate would paint over the placeholder's hatch. */}
+              {/* Brand logos are drawn for light backgrounds — Vital Baby's
+                  navy mark is invisible on near-black — so they get a plate. */}
               <Media
                 src={brand.logo}
                 alt={`${brand.name} logo`}
                 label={`${brand.name} logo`}
                 ratio="aspect-[16/7]"
                 contain
-                className={brand.logo ? "border border-white/10 bg-white" : ""}
+                surfaceClassName="bg-white"
+                className="border border-white/10"
                 loading="eager"
               />
             </Reveal>
@@ -101,7 +101,7 @@ const BrandDetail: React.FC = () => {
             {brand.facts.map((fact, i) => (
               <Reveal key={fact.label} delay={i * 70}>
                 <div className="d-card h-full rounded-2xl p-6">
-                  <p className="text-[10px] font-semibold uppercase tracking-[2px] text-[rgb(200,150,62)]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[2px] text-[rgb(var(--d-accent))]">
                     {fact.label}
                   </p>
                   <p className="mt-2 text-xl font-bold leading-snug text-white">{fact.value}</p>
@@ -148,7 +148,7 @@ const BrandDetail: React.FC = () => {
                     href={brand.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-[rgb(200,150,62)] transition-opacity hover:opacity-80"
+                    className="font-medium text-[rgb(var(--d-accent))] transition-opacity hover:opacity-80"
                   >
                     {new URL(brand.website).hostname.replace(/^www\./, "")}
                   </a>
@@ -261,8 +261,8 @@ const BrandDetail: React.FC = () => {
           <div
             className="grid gap-10 rounded-2xl px-8 py-12 md:grid-cols-2 md:items-center md:px-12"
             style={{
-              backgroundColor: "rgba(200, 150, 62, 0.06)",
-              border: "1px solid rgba(200, 150, 62, 0.25)",
+              backgroundColor: "rgb(var(--d-accent) / 0.06)",
+              border: "1px solid rgb(var(--d-accent) / 0.25)",
             }}
           >
             <Reveal>
@@ -281,7 +281,7 @@ const BrandDetail: React.FC = () => {
               </p>
               <Link
                 to={`/portfolio/${next.slug}`}
-                className="group mt-4 inline-flex items-center gap-3 text-3xl font-bold text-white transition-colors hover:text-[rgb(200,150,62)] sm:text-4xl"
+                className="group mt-4 inline-flex items-center gap-3 text-3xl font-bold text-white transition-colors hover:text-[rgb(var(--d-accent))] sm:text-4xl"
               >
                 {next.name}
                 <ArrowRight className="h-6 w-6 transition-transform duration-300 group-hover:translate-x-1" />

@@ -66,11 +66,11 @@ const StatCard: React.FC<StatCardProps> = ({ value, suffix = "", label, count = 
       <div className="d-card relative flex min-h-[140px] flex-col items-center justify-center rounded-3xl p-6 text-center transition-all duration-500">
         {/* Gold corner bracket, top-left */}
         <span
-          className="pointer-events-none absolute left-0 top-0 h-8 w-8 transition-all duration-300 group-hover:border-[rgba(200,150,62,0.8)]"
+          className="pointer-events-none absolute left-0 top-0 h-8 w-8 transition-all duration-300 group-hover:border-[color:rgb(var(--d-accent) / 0.8)]"
           aria-hidden
           style={{
-            borderTop: "2px solid rgba(200, 150, 62, 0.4)",
-            borderLeft: "2px solid rgba(200, 150, 62, 0.4)",
+            borderTop: "2px solid rgb(var(--d-accent) / 0.4)",
+            borderLeft: "2px solid rgb(var(--d-accent) / 0.4)",
             borderRadius: "24px 0 0 0",
           }}
         />
@@ -87,7 +87,7 @@ const StatCard: React.FC<StatCardProps> = ({ value, suffix = "", label, count = 
 
         <p className="text-4xl font-bold leading-10 tracking-[0.36px] text-white transition-transform duration-300 group-hover:scale-105">
           {display}
-          {suffix && <span className="text-[rgb(200,150,62)]">{suffix}</span>}
+          {suffix && <span className="text-[rgb(var(--d-accent))]">{suffix}</span>}
         </p>
 
         <p className="mt-3 text-[10px] font-semibold uppercase leading-[17px] tracking-[2px] text-white/50">

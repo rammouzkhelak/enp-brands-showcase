@@ -28,6 +28,9 @@ const capabilityIcons = {
   shield: ShieldCheck,
 } as const;
 
+/** The global-sourcing band (globe + origin chips) is parked, not deleted. */
+const SHOW_SOURCING = false;
+
 /**
  * Home — dark/gold build of the Artists & More home bundle, mapped onto ENP.
  *
@@ -57,7 +60,7 @@ const Index: React.FC = () => (
         aria-hidden
         style={{
           backgroundImage:
-            "radial-gradient(ellipse, rgba(200,150,62,0.07) 0%, rgba(0,0,0,0) 70%)",
+            "radial-gradient(ellipse, rgb(var(--d-accent) / 0.07) 0%, rgba(0,0,0,0) 70%)",
         }}
       />
 
@@ -76,10 +79,10 @@ const Index: React.FC = () => (
           </Reveal>
         </div>
 
-        {/* 2-up on mobile, 3-up at 640, 6-up only from 1024 — never a squeezed row */}
-        <div className="grid grid-cols-2 justify-items-center gap-x-10 gap-y-12 sm:grid-cols-3 sm:gap-x-12 lg:grid-cols-6">
+        {/* 2-up on mobile, 3-up at 640, one row only from 1024 — never squeezed */}
+        <div className="grid grid-cols-2 justify-items-center gap-x-10 gap-y-12 sm:grid-cols-3 sm:gap-x-12 lg:grid-cols-5">
           {stats.map((stat, i) => (
-            <Reveal key={stat.label} delay={(i % 6) * 60}>
+            <Reveal key={stat.label} delay={(i % 5) * 60}>
               <CountUp {...stat} />
             </Reveal>
           ))}
@@ -98,7 +101,8 @@ const Index: React.FC = () => (
               <ShowcaseCard
                 title={brand.name}
                 body={brand.summary}
-                image={brand.cover}
+                image={brand.logo}
+                plate
                 to={`/portfolio/${brand.slug}`}
                 accent={brand.color}
                 cta="Explore"
@@ -147,6 +151,9 @@ const Index: React.FC = () => (
     </section>
 
     {/* ---------------------------------------------------- 05 Global sourcing */}
+    {/* Hidden for now. Kept behind a flag rather than deleted so it stays
+        typechecked and can be switched back on in one edit. */}
+    {SHOW_SOURCING && (
     <section className="py-16">
       <div className="d-shell text-center">
         <Reveal>
@@ -180,13 +187,14 @@ const Index: React.FC = () => (
         <Reveal delay={200}>
           <Link
             to={sourcing.cta.to}
-            className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-[rgb(200,150,62)] transition-opacity hover:opacity-80"
+            className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-[rgb(var(--d-accent))] transition-opacity hover:opacity-80"
           >
             {sourcing.cta.label} &rarr;
           </Link>
         </Reveal>
       </div>
     </section>
+    )}
 
     {/* -------------------------------------------------------- 06 What we do */}
     <section className="py-20 md:py-28">
@@ -202,11 +210,11 @@ const Index: React.FC = () => (
                   <span
                     className="mb-5 flex h-11 w-11 items-center justify-center rounded-full"
                     style={{
-                      backgroundColor: "rgba(200, 150, 62, 0.1)",
-                      border: "1px solid rgba(200, 150, 62, 0.2)",
+                      backgroundColor: "rgb(var(--d-accent) / 0.1)",
+                      border: "1px solid rgb(var(--d-accent) / 0.2)",
                     }}
                   >
-                    <Icon className="h-5 w-5 text-[rgb(200,150,62)]" />
+                    <Icon className="h-5 w-5 text-[rgb(var(--d-accent))]" />
                   </span>
                   <h3 className="text-lg font-bold text-white">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-white/60">{item.body}</p>
@@ -257,8 +265,8 @@ const Index: React.FC = () => (
           <div
             className="rounded-2xl px-6 py-10 text-center sm:py-12"
             style={{
-              backgroundColor: "rgba(200, 150, 62, 0.06)",
-              border: "1px solid rgba(200, 150, 62, 0.25)",
+              backgroundColor: "rgb(var(--d-accent) / 0.06)",
+              border: "1px solid rgb(var(--d-accent) / 0.25)",
             }}
           >
             <h2 className="text-2xl font-bold text-white sm:text-3xl">{homeCta.heading}</h2>

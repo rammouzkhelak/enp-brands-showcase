@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 import { SOCIAL, footerColumns, footerCta } from "../../data/site";
 
+/** Only Instagram is in `SOCIAL` today; the rest stay mapped so adding a
+ *  network back is a one-line data change. */
 const socialIcon = {
   instagram: Instagram,
   facebook: Facebook,
@@ -54,7 +56,7 @@ const DarkFooter: React.FC = () => (
       <div className="grid gap-8 pt-10 sm:grid-cols-2 lg:grid-cols-4">
         {footerColumns.map((col) => (
           <div key={col.heading}>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-[2px] text-[rgb(200,150,62)]">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-[2px] text-[rgb(var(--d-accent))]">
               {col.heading}
             </h3>
             <ul>
@@ -77,12 +79,12 @@ const DarkFooter: React.FC = () => (
       <div
         className="mt-10 flex flex-col items-start gap-6 rounded-3xl border p-8 sm:flex-row sm:items-center sm:justify-between"
         style={{
-          backgroundColor: "rgba(200, 150, 62, 0.06)",
-          borderColor: "rgba(200, 150, 62, 0.25)",
+          backgroundColor: "rgb(var(--d-accent) / 0.06)",
+          borderColor: "rgb(var(--d-accent) / 0.25)",
         }}
       >
         <div>
-          <p className="text-xs font-bold uppercase tracking-[2px] text-[rgb(200,150,62)]">
+          <p className="text-xs font-bold uppercase tracking-[2px] text-[rgb(var(--d-accent))]">
             {footerCta.eyebrow}
           </p>
           <p className="mt-1.5 text-sm text-white/70">{footerCta.line}</p>

@@ -14,6 +14,12 @@ interface ShowcaseCardProps {
   cta?: string;
   /** Thin colour rule across the top of the image well. */
   accent?: string;
+  /**
+   * Renders the well as a light plate with the artwork contained rather than a
+   * cropped photo. Brand logos are drawn for light backgrounds — Vital Baby's
+   * navy mark is invisible on near-black — so a logo grid needs the plate.
+   */
+  plate?: boolean;
 }
 
 /**
@@ -21,7 +27,7 @@ interface ShowcaseCardProps {
  * 4:3 brand grid and the 16:9 pair, which differ only in aspect ratio and
  * whether they carry a CTA row.
  *
- * Hover zooms the image 1.05 inside the fixed well over 500ms — the card
+ * Hover zooms the artwork 1.05 inside the fixed well over 500ms — the card
  * itself never moves, so a grid of them stays still.
  */
 const ShowcaseCard: React.FC<ShowcaseCardProps> = ({
@@ -32,10 +38,11 @@ const ShowcaseCard: React.FC<ShowcaseCardProps> = ({
   ratio = "4/3",
   cta,
   accent,
+  plate = false,
 }) => (
   <Link
     to={to}
-    className="group flex h-full flex-col overflow-hidden rounded-2xl transition-colors duration-300"
+    className="group flex h-full flex-col overflow-hidden rounded-2xl transition-colors duration-300 hover:border-[color:rgb(var(--d-accent)/0.4)]"
     style={{
       backgroundColor: "rgba(255, 255, 255, 0.03)",
       border: "1px solid rgba(255, 255, 255, 0.07)",
@@ -45,8 +52,10 @@ const ShowcaseCard: React.FC<ShowcaseCardProps> = ({
       <Media
         src={image}
         alt={title}
-        label={`${title} image`}
+        label={`${title} logo`}
         ratio={ratio === "4/3" ? "aspect-[4/3]" : "aspect-[16/9]"}
+        contain={plate}
+        surfaceClassName={plate ? "bg-white" : undefined}
         className="rounded-none border-0"
         imgClassName="transition-transform duration-500 group-hover:scale-105"
       />
@@ -66,7 +75,7 @@ const ShowcaseCard: React.FC<ShowcaseCardProps> = ({
       <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-white/60">{body}</p>
 
       {cta && (
-        <span className="mt-auto flex items-center gap-1 pt-4 text-[11px] font-bold uppercase tracking-[1.5px] text-white transition-colors group-hover:text-[rgb(200,150,62)]">
+        <span className="mt-auto flex items-center gap-1 pt-4 text-[11px] font-bold uppercase tracking-[1.5px] text-white transition-colors group-hover:text-[rgb(var(--d-accent))]">
           {cta} <ChevronRight className="h-3.5 w-3.5" />
         </span>
       )}

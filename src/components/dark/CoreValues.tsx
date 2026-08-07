@@ -56,7 +56,7 @@ const CoreValues: React.FC = () => {
           </Reveal>
           <Reveal delay={80}>
             <h2 className="d-h2 mt-4 text-white">
-              Our Core <span className="text-[rgb(245,158,11)]">Values</span>
+              Our Core <span className="text-[rgb(var(--d-accent-alt))]">Values</span>
             </h2>
           </Reveal>
         </div>
@@ -77,29 +77,29 @@ const CoreValues: React.FC = () => {
                   className="h-full rounded-3xl p-5 text-center outline-none transition-all duration-500"
                   style={{
                     backgroundColor: isActive
-                      ? "rgba(120, 53, 15, 0.04)"
+                      ? "rgb(var(--d-accent-edge) / 0.06)"
                       : "rgba(255, 255, 255, 0.04)",
                     border: `1px solid ${
-                      isActive ? "rgba(245, 158, 11, 0.8)" : "rgba(255, 255, 255, 0.06)"
+                      isActive ? "rgb(var(--d-accent-alt) / 0.8)" : "rgba(255, 255, 255, 0.06)"
                     }`,
-                    boxShadow: isActive ? "0 0 30px rgba(245, 158, 11, 0.145)" : "none",
+                    boxShadow: isActive ? "0 0 30px rgb(var(--d-accent-alt) / 0.145)" : "none",
                   }}
                 >
                   <span
                     className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full transition-all duration-500"
                     style={{
                       backgroundColor: isActive
-                        ? "rgba(245, 158, 11, 0.125)"
+                        ? "rgb(var(--d-accent-alt) / 0.125)"
                         : "rgba(255, 255, 255, 0.04)",
                       border: `1px solid ${
-                        isActive ? "rgba(245, 158, 11, 0.25)" : "rgba(255, 255, 255, 0.06)"
+                        isActive ? "rgb(var(--d-accent-alt) / 0.25)" : "rgba(255, 255, 255, 0.06)"
                       }`,
-                      boxShadow: isActive ? "0 0 8px rgba(245, 158, 11, 0.376)" : "none",
+                      boxShadow: isActive ? "0 0 8px rgb(var(--d-accent-alt) / 0.376)" : "none",
                     }}
                   >
                     <Icon
                       className="h-5 w-5 transition-colors duration-500"
-                      style={{ color: isActive ? "rgb(245, 158, 11)" : "rgba(255,255,255,0.5)" }}
+                      style={{ color: isActive ? "rgb(var(--d-accent-alt))" : "rgba(255,255,255,0.5)" }}
                     />
                   </span>
 
@@ -122,7 +122,7 @@ const CoreValues: React.FC = () => {
                     aria-hidden
                     style={{
                       backgroundColor: isActive
-                        ? "rgb(245, 158, 11)"
+                        ? "rgb(var(--d-accent-alt))"
                         : "rgba(255, 255, 255, 0.1)",
                     }}
                   />

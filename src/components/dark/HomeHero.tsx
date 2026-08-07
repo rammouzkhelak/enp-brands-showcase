@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { LOGO, homeHero } from "../../data/site";
 
 /** Source timings, measured: 5s dwell per slide, 2s cross-fade. */
@@ -16,7 +16,7 @@ const INTERVAL = 5000;
  * Reduced motion pins it to the first slide rather than cycling.
  */
 const HomeHero: React.FC = () => {
-  const { slides, headline, subhead, buttons, awards, badge } = homeHero;
+  const { slides, headline, subhead, buttons, awards } = homeHero;
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -58,7 +58,7 @@ const HomeHero: React.FC = () => {
         aria-hidden
         style={{
           backgroundImage:
-            "linear-gradient(135deg, rgba(0,0,0,0.88), rgba(200,150,62,0.12) 25%, rgba(0,0,0,0.78) 50%, rgba(212,169,84,0.08) 75%, rgba(0,0,0,0.85))",
+            "linear-gradient(135deg, rgba(0,0,0,0.88), rgb(var(--d-accent) / 0.12) 25%, rgba(0,0,0,0.78) 50%, rgb(var(--d-accent-alt) / 0.08) 75%, rgba(0,0,0,0.85))",
         }}
       />
 
@@ -120,23 +120,6 @@ const HomeHero: React.FC = () => {
               )}
             </span>
           ))}
-        </div>
-
-        {/* Badge */}
-        <div
-          className="mx-auto mt-8 inline-flex items-center gap-3 rounded-full px-5 py-3"
-          style={{
-            backgroundColor: "rgba(200, 150, 62, 0.07)",
-            border: "1px solid rgba(200, 150, 62, 0.2)",
-          }}
-        >
-          <ShieldCheck className="h-5 w-5 flex-shrink-0 text-[rgb(200,150,62)]" />
-          <span className="text-left">
-            <span className="block text-[9px] font-semibold uppercase tracking-[2px] text-white/45">
-              {badge.eyebrow}
-            </span>
-            <span className="block text-sm font-bold text-white">{badge.value}</span>
-          </span>
         </div>
       </div>
     </section>

@@ -44,11 +44,11 @@ const Contact: React.FC = () => (
         <div
           className="inline-flex items-center gap-3 rounded-2xl px-6 py-4"
           style={{
-            backgroundColor: "rgba(200, 150, 62, 0.05)",
-            border: "1px solid rgba(200, 150, 62, 0.15)",
+            backgroundColor: "rgb(var(--d-accent) / 0.05)",
+            border: "1px solid rgb(var(--d-accent) / 0.15)",
           }}
         >
-          <span className="h-2 w-2 flex-shrink-0 rounded-full bg-[rgb(200,150,62)]" aria-hidden />
+          <span className="h-2 w-2 flex-shrink-0 rounded-full bg-[rgb(var(--d-accent))]" aria-hidden />
           <p className="text-sm font-medium tracking-[0.14px] text-white/70">{responseNote}</p>
         </div>
       </div>
@@ -71,10 +71,10 @@ const Contact: React.FC = () => (
                   count stays editable. */}
               <div className="relative flex justify-center">
                 <span
-                  className="flex h-14 w-14 items-center justify-center rounded-2xl text-sm font-bold tracking-[-0.42px] text-[rgb(200,150,62)]"
+                  className="flex h-14 w-14 items-center justify-center rounded-2xl text-sm font-bold tracking-[-0.42px] text-[rgb(var(--d-accent))]"
                   style={{
-                    backgroundColor: "rgba(200, 150, 62, 0.06)",
-                    border: "1px solid rgba(200, 150, 62, 0.15)",
+                    backgroundColor: "rgb(var(--d-accent) / 0.06)",
+                    border: "1px solid rgb(var(--d-accent) / 0.15)",
                   }}
                 >
                   {step.number}
@@ -86,7 +86,7 @@ const Contact: React.FC = () => (
                     style={{
                       left: "calc(50% + 2.25rem)",
                       right: "calc(-50% - 0.25rem)",
-                      backgroundColor: "rgba(200, 150, 62, 0.3)",
+                      backgroundColor: "rgb(var(--d-accent) / 0.3)",
                     }}
                   />
                 )}
@@ -116,13 +116,13 @@ const Contact: React.FC = () => (
               <a
                 href={method.href}
                 {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-                className="d-card flex items-center gap-4 rounded-2xl p-4 transition-colors duration-300 hover:border-[rgba(200,150,62,0.4)]"
+                className="d-card flex items-center gap-4 rounded-2xl p-4 transition-colors duration-300 hover:border-[color:rgb(var(--d-accent) / 0.4)]"
               >
                 <span
                   className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full"
-                  style={{ backgroundColor: "rgba(200, 150, 62, 0.1)" }}
+                  style={{ backgroundColor: "rgb(var(--d-accent) / 0.1)" }}
                 >
-                  <Icon className="h-5 w-5 text-[rgb(200,150,62)]" />
+                  <Icon className="h-5 w-5 text-[rgb(var(--d-accent))]" />
                 </span>
                 <div className="min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-[0.6px] text-white/40">
@@ -169,8 +169,8 @@ const Contact: React.FC = () => (
                   <div className="d-card relative rounded-3xl p-8">
                     {office.badge && (
                       <span
-                        className="absolute right-6 top-6 rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-[1px] text-[rgb(200,150,62)]"
-                        style={{ backgroundColor: "rgba(200, 150, 62, 0.12)" }}
+                        className="absolute right-6 top-6 rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-[1px] text-[rgb(var(--d-accent))]"
+                        style={{ backgroundColor: "rgb(var(--d-accent) / 0.12)" }}
                       >
                         {office.badge}
                       </span>
@@ -184,12 +184,13 @@ const Contact: React.FC = () => (
                     <div className="mt-1 flex flex-wrap items-center gap-4">
                       <a
                         href={`tel:${dial(office.phone)}`}
-                        className="text-base text-[rgb(200,150,62)] transition-opacity hover:opacity-80"
+                        className="text-base text-[rgb(var(--d-accent))] transition-opacity hover:opacity-80"
                       >
                         {office.phone}
                       </a>
+                      {/* Same line as the number above — one number serves both. */}
                       <a
-                        href={`https://wa.me/${dial(office.whatsapp).replace("+", "")}`}
+                        href={`https://wa.me/${dial(office.phone).replace("+", "")}`}
                         target="_blank"
                         rel="noreferrer noopener"
                         className="inline-flex items-center gap-1.5 text-sm text-white/40 transition-colors hover:text-white/70"
@@ -201,7 +202,7 @@ const Contact: React.FC = () => (
 
                     <a
                       href={`mailto:${office.email}`}
-                      className="mt-4 block text-base text-[rgb(200,150,62)] transition-opacity hover:opacity-80"
+                      className="mt-4 block text-base text-[rgb(var(--d-accent))] transition-opacity hover:opacity-80"
                     >
                       {office.email}
                     </a>

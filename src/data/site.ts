@@ -16,11 +16,9 @@
  * ─────────────────────────────────────────────────────────────────────────────
  * ⚠️  PLACEHOLDERS — replace before this goes live. Everything else is either
  *     verifiable from `brands.ts` or standard ENP copy.
- *       · PHONE_BEIRUT / PHONE_WHATSAPP — invented, formatted as Lebanese numbers
- *       · The `500+ SKUs` and `120+ retail doors` stats
+ *       · The `500+ SKUs` stat
  *       · Every year in `journey` (ENP's real founding/expansion dates unknown)
- *       · The second office card (Warehouse & Distribution)
- *       · SOCIAL urls
+ *       · The Instagram link points at @mibebe.lb, not an ENP account
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -28,19 +26,18 @@
 
 export const EMAIL = "info@enp-brands.com";
 
-/** ⚠️ PLACEHOLDER — swap for the real line. */
-export const PHONE_BEIRUT = "+961 1 480 921";
-/** ⚠️ PLACEHOLDER — swap for the real WhatsApp number. */
-export const PHONE_WHATSAPP = "+961 70 480 921";
+/**
+ * The one number. It is both the landline and the WhatsApp line, so the site
+ * shows it once rather than splitting phone and WhatsApp into two rows.
+ */
+export const PHONE = "+961 944 452";
 
 /** Strips spaces so a display number can be used in `tel:` / `wa.me` links. */
 export const dial = (n: string) => n.replace(/[^\d+]/g, "");
 
+/** Instagram only for now — add rows here as the other accounts go live. */
 export const SOCIAL = [
-  { name: "Instagram", url: "https://instagram.com/", icon: "instagram" },
-  { name: "Facebook", url: "https://facebook.com/", icon: "facebook" },
-  { name: "LinkedIn", url: "https://linkedin.com/", icon: "linkedin" },
-  { name: "YouTube", url: "https://youtube.com/", icon: "youtube" },
+  { name: "Instagram", url: "https://www.instagram.com/mibebe.lb/", icon: "instagram" },
 ] as const;
 
 /* ------------------------------------------------------------- navigation */
@@ -90,7 +87,6 @@ export const homeHero = {
   ],
   /** Pipe-separated strip under the CTAs. */
   awards: ["Authorised regional distributor", "Six international brands", "Beirut, Lebanon"],
-  badge: { eyebrow: "Distribution", value: "Import to after-sales" },
 };
 
 export const homeNumbers = {
@@ -220,9 +216,6 @@ export const stats = [
   { value: "4", suffix: "", label: "Product territories" },
   { value: "35", suffix: "+", label: "Product categories", count: true },
   { value: "0–12", suffix: "", label: "Years of childhood covered" },
-  /** A year, not a quantity — `count` stays off so it neither ticks nor
-   *  picks up a thousands separator. */
-  { value: "1969", suffix: "", label: "Oldest brand in the portfolio" },
   /** ⚠️ PLACEHOLDER figure. */
   { value: "500", suffix: "+", label: "SKUs in distribution", count: true },
 ];
@@ -256,7 +249,7 @@ export const purposePanels = [
     eyebrow: "Our purpose",
     heading: "Our Mission",
     body: MISSION,
-    tag: "Since 2016",
+    tag: "What drives us",
     icon: "zap" as const,
   },
   {
@@ -361,13 +354,13 @@ export const nextSteps = [
 ];
 
 export const contactMethods = [
-  { icon: "phone" as const, label: "Phone", value: PHONE_BEIRUT, href: `tel:${dial(PHONE_BEIRUT)}` },
+  { icon: "phone" as const, label: "Phone", value: PHONE, href: `tel:${dial(PHONE)}` },
   { icon: "mail" as const, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
   {
     icon: "whatsapp" as const,
-    label: "Phone & WhatsApp",
-    value: PHONE_WHATSAPP,
-    href: `https://wa.me/${dial(PHONE_WHATSAPP).replace("+", "")}`,
+    label: "WhatsApp",
+    value: PHONE,
+    href: `https://wa.me/${dial(PHONE).replace("+", "")}`,
   },
 ];
 
@@ -375,16 +368,7 @@ export const offices = [
   {
     city: "Beirut, Lebanon",
     badge: "HQ",
-    phone: PHONE_BEIRUT,
-    whatsapp: PHONE_WHATSAPP,
-    email: EMAIL,
-  },
-  {
-    /** ⚠️ PLACEHOLDER card — replace with your real second location or delete. */
-    city: "Warehouse & Distribution",
-    badge: null,
-    phone: PHONE_BEIRUT,
-    whatsapp: PHONE_WHATSAPP,
+    phone: PHONE,
     email: EMAIL,
   },
 ];

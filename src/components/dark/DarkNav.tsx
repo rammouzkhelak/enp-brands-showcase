@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ChevronDown, ChevronLeft, Menu, X } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { brands } from "../../data/brands";
 import { LOGO, navItems } from "../../data/site";
 
@@ -16,7 +16,6 @@ import { LOGO, navItems } from "../../data/site";
  */
 const DarkNav: React.FC = () => {
   const { pathname } = useLocation();
-  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -53,18 +52,7 @@ const DarkNav: React.FC = () => {
       >
         <div className="mx-auto h-[60px] max-w-[1280px] px-6 sm:px-8">
           <div className="flex h-full items-center justify-between">
-            {/* Back chevron + mark. No chevron on home — there is nothing to go back to. */}
             <div className="flex items-center gap-2">
-              {pathname !== "/" && (
-                <button
-                  type="button"
-                  onClick={() => navigate(-1)}
-                  aria-label="Go back"
-                  className="-ml-1 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-              )}
               <Link
                 to="/"
                 aria-label="ENP Brands — home"
@@ -87,8 +75,8 @@ const DarkNav: React.FC = () => {
                     to={item.path}
                     className={`relative flex items-center gap-1 whitespace-nowrap px-3 py-2 text-xs font-semibold uppercase tracking-[1.8px] transition-colors duration-300 ${
                       isActive(item.path)
-                        ? "text-[rgb(200,150,62)]"
-                        : "text-white hover:text-[rgb(200,150,62)]"
+                        ? "text-[rgb(var(--d-accent))]"
+                        : "text-white hover:text-[rgb(var(--d-accent))]"
                     }`}
                   >
                     {item.label}
@@ -100,7 +88,7 @@ const DarkNav: React.FC = () => {
                       />
                     )}
                     {isActive(item.path) && (
-                      <span className="absolute inset-x-3 bottom-0 h-0.5 bg-[rgb(200,150,62)]" />
+                      <span className="absolute inset-x-3 bottom-0 h-0.5 bg-[rgb(var(--d-accent))]" />
                     )}
                   </Link>
                 </div>
@@ -128,11 +116,14 @@ const DarkNav: React.FC = () => {
       </header>
 
       {/* Mega-menu — always mounted, toggled by opacity + visibility so the fade
-          stays smooth (matching the source implementation). */}
+          stays smooth (matching the source implementation).
+
+          Light panel on purpose: the source's near-black menu sat on a
+          near-black page and read as a floating list with no edges. */}
       <div
         onMouseEnter={() => setMenuOpen(true)}
         onMouseLeave={() => setMenuOpen(false)}
-        className={`fixed inset-x-0 top-[60px] z-40 hidden border-b border-white/[0.12] bg-[rgba(13,10,12,0.95)] backdrop-blur-md transition-all duration-200 lg:block ${
+        className={`fixed inset-x-0 top-[60px] z-40 hidden border-b border-black/10 bg-white shadow-2xl transition-all duration-200 lg:block ${
           menuOpen ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
@@ -142,19 +133,24 @@ const DarkNav: React.FC = () => {
               <Link
                 key={brand.slug}
                 to={`/portfolio/${brand.slug}`}
-                className="py-1.5 text-[13px] text-white/60 transition-colors hover:text-white"
+                className="flex items-center gap-2.5 py-1.5 text-[13px] font-medium text-neutral-700 transition-colors hover:text-black"
               >
+                <span
+                  className="h-2 w-2 flex-shrink-0 rounded-full"
+                  style={{ backgroundColor: brand.color }}
+                  aria-hidden
+                />
                 {brand.name}
               </Link>
             ))}
           </div>
-          <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-4">
-            <p className="text-[11px] text-white/25">
+          <div className="mt-4 flex items-center justify-between border-t border-black/[0.08] pt-4">
+            <p className="text-[11px] text-neutral-500">
               Pick a brand to see its full range and story.
             </p>
             <Link
               to="/portfolio"
-              className="text-[11px] font-semibold uppercase tracking-[1.65px] text-[rgb(200,150,62)] transition-opacity hover:opacity-80"
+              className="text-[11px] font-semibold uppercase tracking-[1.65px] text-[rgb(var(--d-accent-edge))] transition-opacity hover:opacity-80"
             >
               View all brands &gt;
             </Link>
@@ -185,13 +181,13 @@ const DarkNav: React.FC = () => {
                     to={item.path}
                     className={`flex flex-1 items-center gap-3 py-4 text-base ${
                       isActive(item.path)
-                        ? "border-l-2 border-[rgb(200,150,62)] pl-3 text-[rgb(200,150,62)]"
+                        ? "border-l-2 border-[rgb(var(--d-accent))] pl-3 text-[rgb(var(--d-accent))]"
                         : "text-white"
                     }`}
                   >
                     {item.label}
                     {isActive(item.path) && (
-                      <span className="text-[10px] font-semibold uppercase tracking-[2px] text-[rgb(200,150,62)]">
+                      <span className="text-[10px] font-semibold uppercase tracking-[2px] text-[rgb(var(--d-accent))]">
                         You're here
                       </span>
                     )}

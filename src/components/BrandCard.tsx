@@ -24,7 +24,7 @@ export const foundedYear = (founded: string) => founded.match(/\b(1[89]\d{2}|20\
 const BrandCard: React.FC<BrandCardProps> = ({ brand, size = "default" }) => (
   <Link
     to={`/portfolio/${brand.slug}`}
-    className="d-card group relative flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-1 hover:border-[rgba(200,150,62,0.4)]"
+    className="d-card group relative flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-1 hover:border-[color:rgb(var(--d-accent) / 0.4)]"
   >
     <div className="relative overflow-hidden">
       <Media
@@ -53,7 +53,7 @@ const BrandCard: React.FC<BrandCardProps> = ({ brand, size = "default" }) => (
             {foundedYear(brand.founded) && ` · Since ${foundedYear(brand.founded)}`}
           </p>
         </div>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all duration-300 group-hover:border-[rgb(200,150,62)] group-hover:text-[rgb(200,150,62)]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all duration-300 group-hover:border-[rgb(var(--d-accent))] group-hover:text-[rgb(var(--d-accent))]">
           <ArrowUpRight className="h-4 w-4" />
         </span>
       </div>

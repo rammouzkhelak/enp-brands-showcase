@@ -54,7 +54,7 @@ const DarkHero: React.FC<DarkHeroProps> = ({
         aria-hidden
         style={{
           backgroundImage:
-            "linear-gradient(135deg, rgba(0,0,0,0.85), rgba(200,150,62,0.12) 25%, rgba(0,0,0,0.75) 50%, rgba(212,169,84,0.08) 75%, rgba(0,0,0,0.8))",
+            "linear-gradient(135deg, rgba(0,0,0,0.85), rgb(var(--d-accent) / 0.12) 25%, rgba(0,0,0,0.75) 50%, rgb(var(--d-accent-alt) / 0.08) 75%, rgba(0,0,0,0.8))",
         }}
       />
 

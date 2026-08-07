@@ -13,6 +13,13 @@ interface MediaProps {
   imgClassName?: string;
   /** Applies object-contain with padding — for logos on light panels. */
   contain?: boolean;
+  /**
+   * Background behind the image. It is its own prop rather than something you
+   * pass through `className`, because two `bg-*` utilities on one element are
+   * resolved by stylesheet order, not class order — a plate passed in via
+   * `className` silently loses to the default.
+   */
+  surfaceClassName?: string;
   loading?: "lazy" | "eager";
 }
 
@@ -28,6 +35,7 @@ const Media: React.FC<MediaProps> = ({
   className = "",
   imgClassName = "",
   contain = false,
+  surfaceClassName = "bg-white/[0.04]",
   loading = "lazy",
 }) => {
   if (!src) {
@@ -38,7 +46,7 @@ const Media: React.FC<MediaProps> = ({
         aria-label={`${alt} — image placeholder`}
       >
         <div className="flex flex-col items-center gap-2 px-4 text-center">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.06] text-[rgb(200,150,62)]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.06] text-[rgb(var(--d-accent))]">
             <ImageIcon className="h-4 w-4" />
           </span>
           <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/40">
@@ -50,7 +58,7 @@ const Media: React.FC<MediaProps> = ({
   }
 
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-white/[0.04] ${ratio} ${className}`}>
+    <div className={`relative overflow-hidden rounded-2xl ${surfaceClassName} ${ratio} ${className}`}>
       <img
         src={src}
         alt={alt}

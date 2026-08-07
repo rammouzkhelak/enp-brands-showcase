@@ -38,9 +38,9 @@ Every call to action points at stockists, trade supply or after-sales. Keep it t
 
 ## One dark theme, site-wide
 
-The whole site runs the dark charcoal + gold system cloned section-for-section from the
-Artists & More extraction bundle. The earlier light ENP theme is gone, along with the
-`Navbar`, `Footer`, `Logo` and `DarkLayout` components that served it.
+The whole site runs a dark charcoal system whose structure is cloned section-for-section
+from the Artists & More extraction bundle. The earlier light ENP theme is gone, along with
+the `Navbar`, `Footer`, `Logo` and `DarkLayout` components that served it.
 
 - **`PageLayout` is the only layout.** It applies the `.enp-dark` wrapper, `DarkNav` and
   `DarkFooter`, resets scroll on navigation, and sets `<title>`/meta.
@@ -50,6 +50,27 @@ Artists & More extraction bundle. The earlier light ENP theme is gone, along wit
 - Dark components live in `src/components/dark/`.
 - The light `:root` token block at the top of `index.css` still feeds the shadcn `ui/`
   primitives, which are largely unused. Don't delete it without checking those.
+
+### Re-theming: the accent is four numbers
+
+The source's gold has been replaced by ENP's teal/cyan family. That palette is designed
+for light backgrounds, so the working shades are lifted for legibility on near-black and
+the deep teal is used only for fills and edges, never for text:
+
+| token | value | role |
+| --- | --- | --- |
+| `--d-accent` | `#00b7bd` | the workhorse — eyebrows, icons, links, active states |
+| `--d-accent-bright` | `#7ee3e7` | button labels, headline highlight |
+| `--d-accent-edge` | `#00969e` | button and panel borders |
+| `--d-accent-alt` | `#54beb7` | secondary / active |
+| `--d-accent-pale` | `#e3f8f9` | gradient highlight only |
+
+**Every accent in the codebase reads these tokens** — inline styles included, via
+`rgb(var(--d-accent) / 0.12)`. There are no hardcoded accent literals left, so changing
+the whole site's colour is editing the five numbers in `.enp-dark`.
+
+One Tailwind gotcha: inside an arbitrary value a bare `/` is parsed as an opacity
+modifier, so those need the explicit form — `text-[color:rgb(var(--d-accent)/0.4)]`.
 
 ### Type scale
 
@@ -70,11 +91,17 @@ document order, with three deliberate substitutions:
 
 Two more notes on fidelity:
 
-- **The 05 globe is CSS, not WebGL.** The source drives a three.js canvas; that's a heavy
+- **The 05 global-sourcing band is parked**, behind `SHOW_SOURCING` in `Index.tsx` — a
+  flag rather than a deletion, so it stays typechecked and comes back in one edit. Its
+  globe is CSS, not WebGL: the source drives a three.js canvas, which is a heavy
   dependency for one decorative element, so `components/dark/Globe.tsx` is a lit sphere
   with counter-rotating orbit rings. Same silhouette and motion, no 3D runtime.
 - **The hero slideshow** cycles whatever `homeHero.slides` holds — 5s dwell, 2s
   cross-fade, matching the measured source timings. Reduced motion pins slide one.
+
+The brand grid shows **logos on white plates**, not product photography. Brand marks are
+drawn for light backgrounds — Vital Baby's is navy and vanishes on near-black — so the
+plate is what makes a six-logo wall legible. That's `ShowcaseCard`'s `plate` prop.
 
 ## Editing content
 
@@ -89,11 +116,14 @@ The `categories` export at the bottom drives the territory lists.
 **`src/data/site.ts`** — all page copy: home bands, about, contact, nav and footer. It
 also flags every placeholder value still needing real ENP data with `⚠️`:
 
-- `PHONE_BEIRUT` / `PHONE_WHATSAPP` — invented, formatted as Lebanese numbers
 - The `500+ SKUs` stat
 - Every year in `journey`
-- The second office card (Warehouse & Distribution)
-- `SOCIAL` urls
+- `SOCIAL` currently holds Instagram only, pointing at **@mibebe.lb** — not an ENP
+  account. Swap it, or add rows as the other networks go live; `DarkFooter` and `Contact`
+  keep the full icon map so adding one back is a one-line data change.
+
+`PHONE` is a single constant used for the landline, the `tel:` link and the `wa.me` link,
+because one number serves all three.
 
 ## Images
 
