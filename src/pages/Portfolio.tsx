@@ -43,7 +43,7 @@ const Portfolio: React.FC = () => {
               aria-pressed={filter === f}
               className={`whitespace-nowrap rounded-full border px-4 py-2 text-[13px] font-medium transition-all duration-300 ${
                 filter === f
-                  ? "border-[rgb(var(--d-accent-edge))] bg-[color:rgb(var(--d-accent) / 0.12)] text-[rgb(var(--d-accent-bright))]"
+                  ? "border-[rgb(var(--d-accent-edge))] bg-[color:rgb(var(--d-accent)/0.12)] text-[rgb(var(--d-accent-bright))]"
                   : "border-white/12 text-white/55 hover:border-white/30 hover:text-white"
               }`}
             >

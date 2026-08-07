@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ChevronDown, Menu, X } from "lucide-react";
-import { brands } from "../../data/brands";
+import { Menu, X } from "lucide-react";
 import { LOGO, navItems } from "../../data/site";
 
 /**
@@ -11,15 +10,14 @@ import { LOGO, navItems } from "../../data/site";
  * Transparent at the top of the page, swapping to a blurred solid bar once
  * scrolled — the source's `transition-all duration-300` behaviour.
  *
- * Only ENP's real routes appear. The one `⌄` item is Portfolio, whose mega-menu
- * lists the six brands we actually have pages for.
+ * Only ENP's real routes appear, and every one is a plain link. The source's
+ * hover mega-menu under Portfolio was dropped: with six brands it added a
+ * hover trap without adding a shortcut the portfolio page doesn't already give.
  */
 const DarkNav: React.FC = () => {
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [drawerExpanded, setDrawerExpanded] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -30,7 +28,6 @@ const DarkNav: React.FC = () => {
 
   useEffect(() => {
     setDrawerOpen(false);
-    setMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -65,33 +62,20 @@ const DarkNav: React.FC = () => {
             {/* Desktop links */}
             <nav className="hidden items-center gap-1 lg:flex">
               {navItems.map((item) => (
-                <div
+                <Link
                   key={item.path}
-                  className="relative"
-                  onMouseEnter={() => item.hasMenu && setMenuOpen(true)}
-                  onMouseLeave={() => item.hasMenu && setMenuOpen(false)}
+                  to={item.path}
+                  className={`relative flex items-center whitespace-nowrap px-3 py-2 text-xs font-semibold uppercase tracking-[1.8px] transition-colors duration-300 ${
+                    isActive(item.path)
+                      ? "text-[rgb(var(--d-accent))]"
+                      : "text-white hover:text-[rgb(var(--d-accent))]"
+                  }`}
                 >
-                  <Link
-                    to={item.path}
-                    className={`relative flex items-center gap-1 whitespace-nowrap px-3 py-2 text-xs font-semibold uppercase tracking-[1.8px] transition-colors duration-300 ${
-                      isActive(item.path)
-                        ? "text-[rgb(var(--d-accent))]"
-                        : "text-white hover:text-[rgb(var(--d-accent))]"
-                    }`}
-                  >
-                    {item.label}
-                    {item.hasMenu && (
-                      <ChevronDown
-                        className={`h-3 w-3 transition-transform duration-300 ${
-                          menuOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    )}
-                    {isActive(item.path) && (
-                      <span className="absolute inset-x-3 bottom-0 h-0.5 bg-[rgb(var(--d-accent))]" />
-                    )}
-                  </Link>
-                </div>
+                  {item.label}
+                  {isActive(item.path) && (
+                    <span className="absolute inset-x-3 bottom-0 h-0.5 bg-[rgb(var(--d-accent))]" />
+                  )}
+                </Link>
               ))}
 
               <Link
@@ -115,49 +99,6 @@ const DarkNav: React.FC = () => {
         </div>
       </header>
 
-      {/* Mega-menu — always mounted, toggled by opacity + visibility so the fade
-          stays smooth (matching the source implementation).
-
-          Light panel on purpose: the source's near-black menu sat on a
-          near-black page and read as a floating list with no edges. */}
-      <div
-        onMouseEnter={() => setMenuOpen(true)}
-        onMouseLeave={() => setMenuOpen(false)}
-        className={`fixed inset-x-0 top-[60px] z-40 hidden border-b border-black/10 bg-white shadow-2xl transition-all duration-200 lg:block ${
-          menuOpen ? "visible opacity-100" : "invisible opacity-0"
-        }`}
-      >
-        <div className="mx-auto max-w-[1280px] px-6 py-5 sm:px-8">
-          <div className="grid grid-cols-4 gap-x-8">
-            {brands.map((brand) => (
-              <Link
-                key={brand.slug}
-                to={`/portfolio/${brand.slug}`}
-                className="flex items-center gap-2.5 py-1.5 text-[13px] font-medium text-neutral-700 transition-colors hover:text-black"
-              >
-                <span
-                  className="h-2 w-2 flex-shrink-0 rounded-full"
-                  style={{ backgroundColor: brand.color }}
-                  aria-hidden
-                />
-                {brand.name}
-              </Link>
-            ))}
-          </div>
-          <div className="mt-4 flex items-center justify-between border-t border-black/[0.08] pt-4">
-            <p className="text-[11px] text-neutral-500">
-              Pick a brand to see its full range and story.
-            </p>
-            <Link
-              to="/portfolio"
-              className="text-[11px] font-semibold uppercase tracking-[1.65px] text-[rgb(var(--d-accent-edge))] transition-opacity hover:opacity-80"
-            >
-              View all brands &gt;
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* Mobile drawer */}
       {drawerOpen && (
         <div className="fixed inset-0 z-[60] flex flex-col bg-[rgb(10,10,10)] lg:hidden">
@@ -176,52 +117,21 @@ const DarkNav: React.FC = () => {
           <nav className="flex-1 overflow-y-auto px-6">
             {navItems.map((item) => (
               <div key={item.path} className="border-b border-white/[0.08]">
-                <div className="flex items-center justify-between">
-                  <Link
-                    to={item.path}
-                    className={`flex flex-1 items-center gap-3 py-4 text-base ${
-                      isActive(item.path)
-                        ? "border-l-2 border-[rgb(var(--d-accent))] pl-3 text-[rgb(var(--d-accent))]"
-                        : "text-white"
-                    }`}
-                  >
-                    {item.label}
-                    {isActive(item.path) && (
-                      <span className="text-[10px] font-semibold uppercase tracking-[2px] text-[rgb(var(--d-accent))]">
-                        You're here
-                      </span>
-                    )}
-                  </Link>
-                  {item.hasMenu && (
-                    <button
-                      type="button"
-                      onClick={() => setDrawerExpanded((v) => !v)}
-                      aria-label="Show brands"
-                      aria-expanded={drawerExpanded}
-                      className="flex h-11 w-11 items-center justify-center text-white/70"
-                    >
-                      <ChevronDown
-                        className={`h-4 w-4 transition-transform duration-300 ${
-                          drawerExpanded ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
+                <Link
+                  to={item.path}
+                  className={`flex items-center gap-3 py-4 text-base ${
+                    isActive(item.path)
+                      ? "border-l-2 border-[rgb(var(--d-accent))] pl-3 text-[rgb(var(--d-accent))]"
+                      : "text-white"
+                  }`}
+                >
+                  {item.label}
+                  {isActive(item.path) && (
+                    <span className="text-[10px] font-semibold uppercase tracking-[2px] text-[rgb(var(--d-accent))]">
+                      You're here
+                    </span>
                   )}
-                </div>
-
-                {item.hasMenu && drawerExpanded && (
-                  <div className="pb-3 pl-4">
-                    {brands.map((brand) => (
-                      <Link
-                        key={brand.slug}
-                        to={`/portfolio/${brand.slug}`}
-                        className="block py-2 text-sm text-white/60"
-                      >
-                        {brand.name}
-                      </Link>
-                    ))}
-                  </div>
-                )}
+                </Link>
               </div>
             ))}
           </nav>

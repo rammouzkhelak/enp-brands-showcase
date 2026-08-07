@@ -58,8 +58,8 @@ const Globe: React.FC = () => (
         className="absolute inset-0 rounded-full border"
         style={{ borderColor: "rgb(var(--d-accent) / 0.22)" }}
       />
-      <span className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[rgb(var(--d-accent-bright))] shadow-[0_0_12px_rgb(var(--d-accent-bright) / 0.9)]" />
-      <span className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-[rgb(var(--d-accent))] shadow-[0_0_10px_rgb(var(--d-accent) / 0.8)]" />
+      <span className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[rgb(var(--d-accent-bright))] shadow-[0_0_12px_rgb(var(--d-accent-bright)/0.9)]" />
+      <span className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-[rgb(var(--d-accent))] shadow-[0_0_10px_rgb(var(--d-accent)/0.8)]" />
     </div>
 
     <div className="animate-orbit-reverse absolute inset-[14%]">
@@ -67,8 +67,8 @@ const Globe: React.FC = () => (
         className="absolute inset-0 rounded-full border"
         style={{ borderColor: "rgb(var(--d-accent) / 0.16)" }}
       />
-      <span className="absolute left-0 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[rgb(var(--d-accent-bright))] shadow-[0_0_10px_rgb(var(--d-accent-bright) / 0.8)]" />
-      <span className="absolute right-0 top-1/2 h-1.5 w-1.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-[rgb(var(--d-accent))] shadow-[0_0_8px_rgb(var(--d-accent) / 0.7)]" />
+      <span className="absolute left-0 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[rgb(var(--d-accent-bright))] shadow-[0_0_10px_rgb(var(--d-accent-bright)/0.8)]" />
+      <span className="absolute right-0 top-1/2 h-1.5 w-1.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-[rgb(var(--d-accent))] shadow-[0_0_8px_rgb(var(--d-accent)/0.7)]" />
     </div>
   </div>
 );

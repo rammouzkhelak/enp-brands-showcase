@@ -46,10 +46,10 @@ export const SOCIAL = [
 
 /* ------------------------------------------------------------- navigation */
 
-/** Only routes that actually exist. The portfolio item opens a brand mega-menu. */
+/** Only routes that actually exist. Every item is a plain link. */
 export const navItems = [
   { label: "Home", path: "/" },
-  { label: "Portfolio", path: "/portfolio", hasMenu: true },
+  { label: "Portfolio", path: "/portfolio" },
   { label: "About", path: "/about" },
   { label: "Contact", path: "/contact" },
 ];
@@ -349,7 +349,7 @@ export const contactHero = {
   image: "/lovable-uploads/9f976a2b-ac9a-4a4f-b977-9cd4ab090c6e.png",
 };
 
-export const responseNote = "We typically respond within 2 business days";
+export const responseNote = "We typically respond within 1 business day";
 
 export const nextSteps = [
   { number: "01", title: "Submit", description: "Send us your store details and the lines you want to carry." },
@@ -446,10 +446,15 @@ export const faqs = [
   },
 ];
 
+/**
+ * Goes to WhatsApp for now. Swap `button`/`href` for a real scheduler link when
+ * booking is set up — the card itself doesn't need touching.
+ */
 export const preferToTalk = {
   heading: "Prefer to Talk?",
-  body: "Schedule a call with our team to discuss retail supply, new listings or after-sales support in detail.",
-  button: "Book a call",
+  body: "Message us on WhatsApp to discuss retail supply, new listings or after-sales support.",
+  button: "Chat on WhatsApp",
+  href: `https://wa.me/${dial(PHONE).replace("+", "")}`,
 };
 
 /* ------------------------------------------------------------------ footer */

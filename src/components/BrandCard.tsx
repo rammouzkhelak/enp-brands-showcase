@@ -24,7 +24,7 @@ export const foundedYear = (founded: string) => founded.match(/\b(1[89]\d{2}|20\
 const BrandCard: React.FC<BrandCardProps> = ({ brand, size = "default" }) => (
   <Link
     to={`/portfolio/${brand.slug}`}
-    className="d-card group relative flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-1 hover:border-[color:rgb(var(--d-accent) / 0.4)]"
+    className="d-card group relative flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-1 hover:border-[color:rgb(var(--d-accent)/0.4)]"
   >
     <div className="relative overflow-hidden">
       <Media

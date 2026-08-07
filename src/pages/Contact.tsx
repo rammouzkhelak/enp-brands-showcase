@@ -1,12 +1,11 @@
 import React from "react";
-import { Calendar, Facebook, Instagram, Linkedin, Mail, MessageCircle, Phone, Youtube } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, MessageCircle, Phone, Youtube } from "lucide-react";
 import PageLayout from "../components/PageLayout";
 import DarkHero from "../components/dark/DarkHero";
 import ContactForm from "../components/dark/ContactForm";
 import Faq from "../components/dark/Faq";
 import Reveal from "../components/Reveal";
 import {
-  EMAIL,
   SOCIAL,
   contactHero,
   contactMethods,
@@ -116,7 +115,7 @@ const Contact: React.FC = () => (
               <a
                 href={method.href}
                 {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-                className="d-card flex items-center gap-4 rounded-2xl p-4 transition-colors duration-300 hover:border-[color:rgb(var(--d-accent) / 0.4)]"
+                className="d-card flex items-center gap-4 rounded-2xl p-4 transition-colors duration-300 hover:border-[color:rgb(var(--d-accent)/0.4)]"
               >
                 <span
                   className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full"
@@ -251,8 +250,15 @@ const Contact: React.FC = () => (
             <p className="mt-3 text-sm leading-6 tracking-[-0.14px] text-white/60">
               {preferToTalk.body}
             </p>
-            <a href={`mailto:${EMAIL}`} className="d-btn-outline mt-6">
-              {preferToTalk.button} <Calendar className="h-4 w-4" />
+            {/* WhatsApp until scheduled booking exists — `preferToTalk.href`
+                is the single place to point this at a scheduler later. */}
+            <a
+              href={preferToTalk.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="d-btn-outline mt-6"
+            >
+              {preferToTalk.button} <MessageCircle className="h-4 w-4" />
             </a>
           </div>
         </Reveal>

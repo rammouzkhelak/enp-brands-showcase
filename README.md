@@ -69,8 +69,13 @@ the deep teal is used only for fills and edges, never for text:
 `rgb(var(--d-accent) / 0.12)`. There are no hardcoded accent literals left, so changing
 the whole site's colour is editing the five numbers in `.enp-dark`.
 
-One Tailwind gotcha: inside an arbitrary value a bare `/` is parsed as an opacity
-modifier, so those need the explicit form — `text-[color:rgb(var(--d-accent)/0.4)]`.
+Two Tailwind gotchas, both of which fail **silently** — the class is simply never
+generated, so you get no error, just a missing border or invisible line:
+
+- Inside an arbitrary value a bare `/` reads as an opacity modifier, so a colour needs
+  the explicit form: `text-[color:rgb(var(--d-accent)/0.4)]`.
+- An arbitrary value **cannot contain spaces**. `rgb(var(--d-accent) / 0.3)` is fine in an
+  inline `style`, but inside `[...]` it must be closed up to `rgb(var(--d-accent)/0.3)`.
 
 ### Type scale
 
@@ -107,8 +112,8 @@ plate is what makes a six-logo wall legible. That's `ShowcaseCard`'s `plate` pro
 
 Two files, and only two:
 
-**`src/data/brands.ts`** — every brand card, detail page, footer link, nav mega-menu
-entry, filter, table row and home brand card is generated from it. Each entry carries
+**`src/data/brands.ts`** — every brand card, detail page, footer link, filter, table row
+and home brand card is generated from it. Each entry carries
 `name`, `tagline`, `summary`, `story`, an optional `quote`, `origin`, `founded`,
 `categories`, `facts`, `highlights`, brand `color`, `website`, and the image slots below.
 The `categories` export at the bottom drives the territory lists.
