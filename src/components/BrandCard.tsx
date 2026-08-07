@@ -13,10 +13,18 @@ interface BrandCardProps {
 /** Pulls a four-digit year out of the `founded` string, if there is one. */
 export const foundedYear = (founded: string) => founded.match(/\b(1[89]\d{2}|20\d{2})\b/)?.[0];
 
+/**
+ * Portfolio card — the richer sibling of `dark/ShowcaseCard`, carrying origin,
+ * founding year and category pills as well as the image and summary.
+ *
+ * The brand's own accent colour sits as a rule across the top of the image
+ * well; it is the one place on the dark site where a non-gold colour appears,
+ * and it is what keeps six cards from reading as identical.
+ */
 const BrandCard: React.FC<BrandCardProps> = ({ brand, size = "default" }) => (
   <Link
     to={`/portfolio/${brand.slug}`}
-    className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-lift"
+    className="d-card group relative flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-1 hover:border-[rgba(200,150,62,0.4)]"
   >
     <div className="relative overflow-hidden">
       <Media
@@ -37,29 +45,29 @@ const BrandCard: React.FC<BrandCardProps> = ({ brand, size = "default" }) => (
     <div className="flex flex-1 flex-col p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h3 className={`${size === "large" ? "text-3xl" : "text-2xl"} font-extrabold text-ink`}>
+          <h3 className={`${size === "large" ? "text-3xl" : "text-2xl"} font-bold text-white`}>
             {brand.name}
           </h3>
-          <p className="mt-1 text-[13px] font-medium text-muted-ink">
+          <p className="mt-1 text-[13px] font-medium text-white/45">
             {brand.origin}
             {foundedYear(brand.founded) && ` · Since ${foundedYear(brand.founded)}`}
           </p>
         </div>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-all duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-white">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all duration-300 group-hover:border-[rgb(200,150,62)] group-hover:text-[rgb(200,150,62)]">
           <ArrowUpRight className="h-4 w-4" />
         </span>
       </div>
 
-      <p className="prose-body mt-4 flex-1">{brand.summary}</p>
+      <p className="mt-4 flex-1 text-sm leading-relaxed text-white/60">{brand.summary}</p>
 
       <div className="mt-5 flex flex-wrap gap-1.5">
         {brand.categories.slice(0, 3).map((c) => (
-          <span key={c} className="pill">
+          <span key={c} className="d-pill text-xs">
             {c}
           </span>
         ))}
         {brand.categories.length > 3 && (
-          <span className="pill">+{brand.categories.length - 3}</span>
+          <span className="d-pill text-xs">+{brand.categories.length - 3}</span>
         )}
       </div>
     </div>

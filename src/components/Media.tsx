@@ -33,15 +33,15 @@ const Media: React.FC<MediaProps> = ({
   if (!src) {
     return (
       <div
-        className={`placeholder-hatch relative flex items-center justify-center overflow-hidden rounded-2xl border border-line ${ratio} ${className}`}
+        className={`placeholder-hatch relative flex items-center justify-center overflow-hidden rounded-2xl border border-white/[0.08] ${ratio} ${className}`}
         role="img"
         aria-label={`${alt} — image placeholder`}
       >
         <div className="flex flex-col items-center gap-2 px-4 text-center">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-paper text-muted-ink shadow-sm">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.06] text-[rgb(200,150,62)]">
             <ImageIcon className="h-4 w-4" />
           </span>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-ink">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/40">
             {label ?? alt}
           </span>
         </div>
@@ -50,7 +50,7 @@ const Media: React.FC<MediaProps> = ({
   }
 
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-mist ${ratio} ${className}`}>
+    <div className={`relative overflow-hidden rounded-2xl bg-white/[0.04] ${ratio} ${className}`}>
       <img
         src={src}
         alt={alt}

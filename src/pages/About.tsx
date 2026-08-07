@@ -1,256 +1,263 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Eye, Sparkles, Zap } from "lucide-react";
 import PageLayout from "../components/PageLayout";
+import DarkHero from "../components/dark/DarkHero";
+import RuledEyebrow from "../components/dark/RuledEyebrow";
+import StatCard from "../components/dark/StatCard";
+import CoreValues from "../components/dark/CoreValues";
+import Journey from "../components/dark/Journey";
 import Reveal from "../components/Reveal";
-import Media from "../components/Media";
-import { brands } from "../data/brands";
+import { aboutCta, aboutHero, purposePanels, stats, whoWeAre } from "../data/site";
 
-const principles = [
-  {
-    title: "Safety before everything",
-    body: "Every brand we take on has to stand behind its own testing and certification. Car seats, carriers, bottles and bikes are not categories where you compromise, so we don't represent brands that treat them that way.",
-  },
-  {
-    title: "Brands with a real point of view",
-    body: "We look for names with a genuine reason to exist — a method, an invention, a manufacturing heritage. A brand that only competes on price has nothing for us to build on locally.",
-  },
-  {
-    title: "Range, not one-offs",
-    body: "We prefer complete systems: a feeding range that follows a child from breast to cup, a car seat ladder that covers 40cm to 150cm. It gives retailers a story to tell and parents a reason to stay.",
-  },
-  {
-    title: "Long relationships",
-    body: "Distribution works when both sides are still there in five years. We invest in brands we intend to keep, and we work with retailers the same way.",
-  },
-];
+const panelIcons = { zap: Zap, eye: Eye } as const;
 
-const services = [
-  {
-    n: "01",
-    title: "Market entry",
-    body: "Assortment planning, pricing strategy and channel mapping before a single container ships.",
-  },
-  {
-    n: "02",
-    title: "Import & warehousing",
-    body: "Sourcing, freight, customs clearance, storage and order fulfilment handled in-house.",
-  },
-  {
-    n: "03",
-    title: "Retail activation",
-    body: "Listing, merchandising, planogram support, sampling and in-store training for staff who sell the product.",
-  },
-  {
-    n: "04",
-    title: "Marketing & content",
-    body: "Localised campaigns, social content, influencer and community work built around each brand's own identity.",
-  },
-  {
-    n: "05",
-    title: "Digital retail",
-    body: "Marketplace and D2C presence, including our own consumer storefront at mibebe.store.",
-  },
-  {
-    n: "06",
-    title: "Service & compliance",
-    body: "Warranty administration, spare parts, product registration, recall handling and customer support.",
-  },
-];
-
+/**
+ * About — dark/gold clone of the Artists & More /about page.
+ *
+ * Section order follows the source's true scroll order (which is not the same
+ * as the extraction folder numbering):
+ *   hero → by the numbers → who we are → mission/vision → core values →
+ *   our journey → final CTA
+ *
+ * Leadership Team and Our Offices were deliberately excluded from the
+ * extraction bundle, so they are not built here.
+ */
 const About: React.FC = () => (
   <PageLayout
     title="About — ENP Brands"
-    description="ENP Brands is a family and children's products distributor representing Infantino, Vital Baby, Huffy, CAM, Baby Trend and Headu."
+    description="ENP Brands represents and distributes six internationally recognised family and children's brands across baby gear, feeding, learning and outdoor play."
   >
-    {/* ------------------------------------------------------------ Page head */}
-    <section className="bg-sand pt-[72px]">
-      <div className="shell py-16 md:py-24">
-        <Reveal>
-          <p className="eyebrow">About us</p>
-        </Reveal>
-        <Reveal delay={80}>
-          <h1 className="display-lg mt-5 max-w-4xl text-ink">
-            We build the bridge between international family brands and the families here.
-          </h1>
-        </Reveal>
-        <Reveal delay={160}>
-          <p className="lede mt-7 max-w-2xl">
-            ENP Brands — Entertainment &amp; Nursery Products — represents and distributes six
-            established international brands across baby gear, feeding, education and outdoor play.
-            We handle everything between the factory and the shelf.
-          </p>
-        </Reveal>
-      </div>
+    <DarkHero {...aboutHero} tall />
 
-      <Reveal>
-        <div className="shell pb-16 md:pb-24">
-          <Media
-            src="/lovable-uploads/c6ee9e99-b8e3-4e3d-8036-453f2ebe9c93.png"
-            alt="A parent and baby outdoors"
-            label="Company hero image"
-            ratio="aspect-[16/9] md:aspect-[21/9]"
-            loading="eager"
-          />
-        </div>
-      </Reveal>
-    </section>
-
-    {/* -------------------------------------------------------------- Our story */}
-    <section className="section">
-      <div className="shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-        <Reveal>
-          <p className="eyebrow">Our story</p>
-          <h2 className="display-md mt-4 text-ink">Distribution done properly.</h2>
-        </Reveal>
-        <Reveal delay={120} className="space-y-5">
-          <p className="prose-body text-base">
-            A great product doesn't travel on its own. It needs someone on the ground who understands
-            what parents here actually buy, what retailers here actually stock, and what a brand's
-            owners in San Diego, Milan or Ohio expect of the people carrying their name.
-          </p>
-          <p className="prose-body text-base">
-            That's the job we do. We take a small number of brands, learn them properly, and build
-            them out across every channel that matters — specialist baby retail, pharmacies, modern
-            trade, department stores and online. We hold the stock, we service the accounts, we run
-            the campaigns, and we answer the phone when a customer needs a spare part three years
-            later.
-          </p>
-          <p className="prose-body text-base">
-            The portfolio deliberately covers the whole arc of childhood: the first bottle, the first
-            car seat, the first puzzle, the first bicycle. It means a retailer can build an entire
-            department out of our range, and it means we're useful to a family for a decade rather
-            than a season.
-          </p>
-          <div className="pt-3">
-            <Link to="/portfolio" className="btn-quiet">
-              See the brands we carry <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-
-    {/* ------------------------------------------------------------- Principles */}
-    <section className="section-tight bg-mist">
-      <div className="shell">
-        <Reveal>
-          <p className="eyebrow">What we look for</p>
-          <h2 className="display-md mt-4 max-w-2xl text-ink">
-            The filter every brand has to pass.
-          </h2>
-        </Reveal>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {principles.map((p, i) => (
-            <Reveal key={p.title} delay={i * 80} className="card-surface h-full p-8">
-              <h3 className="display-sm font-extrabold text-ink">{p.title}</h3>
-              <p className="prose-body mt-3">{p.body}</p>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {/* --------------------------------------------------------------- Services */}
-    <section className="section">
-      <div className="shell">
-        <Reveal className="max-w-2xl">
-          <p className="eyebrow">What we offer</p>
-          <h2 className="display-md mt-4 text-ink">
-            Everything between the factory and the shelf.
-          </h2>
-          <p className="lede mt-6">
-            Brand partners get one team covering the whole chain, rather than stitching together an
-            importer, an agency and a service centre.
-          </p>
-        </Reveal>
-
-        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <Reveal key={s.n} delay={(i % 3) * 80} className="bg-paper p-8">
-              <span className="font-display text-sm font-extrabold text-brand">{s.n}</span>
-              <h3 className="mt-4 text-lg font-bold text-ink">{s.title}</h3>
-              <p className="prose-body mt-2">{s.body}</p>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {/* ------------------------------------------------------------- Brand rail */}
-    <section className="section-tight bg-ink">
-      <div className="shell">
-        <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
-              Represented by ENP
+    {/* -------------------------------------------------- 02 By the numbers */}
+    <section className="relative py-24">
+      <div className="d-shell">
+        <div className="mb-16 text-center">
+          <Reveal>
+            <RuledEyebrow>Every number has a story</RuledEyebrow>
+          </Reveal>
+          <Reveal delay={80}>
+            <h2 className="d-h2 mt-4 text-white">By The Numbers</h2>
+          </Reveal>
+          <Reveal delay={140}>
+            <p className="mx-auto mt-4 max-w-xl text-base leading-[27.2px] tracking-[0.16px] text-white/55">
+              Six brands, four territories, and every stage of childhood from birth to twelve.
             </p>
-            <h2 className="display-md mt-4 max-w-xl text-white">
-              Six names parents already trust.
+          </Reveal>
+        </div>
+
+        <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-6">
+          {stats.map((stat, i) => (
+            <Reveal key={stat.label} delay={(i % 6) * 70}>
+              <StatCard {...stat} />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* ------------------------------------------------------- 05 Who we are */}
+    <section className="py-24">
+      <div className="d-shell grid items-start gap-16 lg:grid-cols-2">
+        <div>
+          <Reveal>
+            <p className="text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(200,150,62)]">
+              {whoWeAre.eyebrow}
+            </p>
+          </Reveal>
+          <Reveal delay={80}>
+            <h2 className="mt-4 text-[clamp(2rem,4vw,56px)] font-semibold leading-[1.1] tracking-[-1.68px] text-white">
+              {whoWeAre.headline[0]}{" "}
+              <span className="text-[rgb(245,158,11)]">{whoWeAre.headline[1]}</span>
             </h2>
-          </div>
-          <Link
-            to="/portfolio"
-            className="btn shrink-0 rounded-full border border-white/20 px-6 text-white hover:bg-white/10"
-          >
-            Open the portfolio <ArrowRight className="h-4 w-4" />
-          </Link>
-        </Reveal>
+          </Reveal>
 
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-          {brands.map((brand, i) => (
-            <Reveal as="li" key={brand.slug} delay={(i % 3) * 70} className="bg-ink">
-              <Link
-                to={`/portfolio/${brand.slug}`}
-                className="group flex h-full flex-col justify-between gap-8 p-8 transition-colors hover:bg-white/[0.04]"
-              >
-                <div>
-                  <span
-                    className="block h-1 w-9 rounded-full"
-                    style={{ backgroundColor: brand.color }}
-                    aria-hidden
-                  />
-                  <h3 className="mt-5 text-2xl font-extrabold text-white">{brand.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/50">{brand.tagline}</p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white/70 transition-colors group-hover:text-white">
-                  {brand.origin} <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
-              </Link>
+          {whoWeAre.paragraphs.map((paragraph, i) => (
+            <Reveal key={i} delay={140 + i * 60}>
+              <p className="d-body mt-6">{paragraph}</p>
             </Reveal>
           ))}
-        </ul>
+
+          {/* Pull-quote — same string as the Mission panel below. Both read from
+              MISSION in site.ts so the two can't drift apart. */}
+          <Reveal delay={280}>
+            <blockquote className="mt-8 border-l-2 border-[rgb(200,150,62)] pl-6">
+              <p className="text-base italic leading-[28.8px] tracking-[-0.16px] text-white/70">
+                &ldquo;{whoWeAre.quote}&rdquo;
+              </p>
+              <footer className="mt-3 text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(200,150,62)]">
+                {whoWeAre.quoteLabel}
+              </footer>
+            </blockquote>
+          </Reveal>
+        </div>
+
+        <div>
+          <Reveal delay={120}>
+            <div className="relative overflow-hidden rounded-3xl">
+              <img
+                src={whoWeAre.image}
+                alt="ENP Brands product range"
+                className="aspect-[4/3] w-full object-cover"
+                loading="lazy"
+              />
+              <div
+                className="absolute inset-0"
+                aria-hidden
+                style={{
+                  backgroundImage:
+                    "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 55%)",
+                }}
+              />
+              <p className="absolute bottom-6 left-6 text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(200,150,62)]">
+                {whoWeAre.badge}
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={200}>
+            <div className="d-card mt-6 rounded-3xl p-6">
+              <p className="text-[10.4px] font-bold uppercase tracking-[2.08px] text-[rgb(200,150,62)]">
+                {whoWeAre.partnersLabel}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {whoWeAre.partners.map((partner) => (
+                  <span key={partner} className="d-pill">
+                    {partner}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
 
-    {/* -------------------------------------------------------------------- CTA */}
-    <section className="section-tight">
-      <div className="shell grid gap-6 md:grid-cols-2">
-        <Reveal className="card-surface flex flex-col justify-between gap-8 p-8 md:p-10">
-          <div>
-            <h2 className="display-sm font-extrabold text-ink">Bring your brand to the region</h2>
-            <p className="prose-body mt-3">
-              Tell us about your range and the markets you want to reach. We'll come back with an
-              honest read on the opportunity.
-            </p>
-          </div>
-          <Link to="/contact" className="btn-primary self-start">
-            Talk to us <ArrowRight className="h-4 w-4" />
-          </Link>
+    {/* -------------------------------------------------- 03 Mission / Vision */}
+    <section className="py-24">
+      <div className="d-shell grid gap-12 md:grid-cols-2">
+        {purposePanels.map((panel, i) => {
+          const Icon = panelIcons[panel.icon];
+          return (
+            <Reveal key={panel.heading} delay={i * 120}>
+              <div
+                className="h-full rounded-[32px] p-10 text-center"
+                style={{
+                  backgroundColor: "rgba(200, 150, 62, 0.05)",
+                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                }}
+              >
+                <span
+                  className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full"
+                  style={{
+                    backgroundColor: "rgba(200, 150, 62, 0.1)",
+                    border: "1px solid rgba(200, 150, 62, 0.2)",
+                    boxShadow:
+                      "0 10px 15px -3px rgba(200, 150, 62, 0.15), 0 4px 6px -4px rgba(200, 150, 62, 0.15)",
+                  }}
+                >
+                  <Icon className="h-5 w-5 text-[rgb(200,150,62)]" />
+                </span>
+
+                <p className="text-[10px] font-bold uppercase leading-[17px] tracking-[2.5px] text-[rgb(200,150,62)]">
+                  {panel.eyebrow}
+                </p>
+
+                <h2 className="d-h2-sm mt-3 text-white">{panel.heading}</h2>
+
+                <p className="mt-5 text-base leading-[26px] tracking-[0.16px] text-white/60">
+                  {panel.body}
+                </p>
+
+                {/* Gold corner tag, ruled on both sides */}
+                <div className="mt-8 flex items-center justify-center gap-3">
+                  <span className="d-rule-l" aria-hidden />
+                  <span className="text-[10px] font-semibold uppercase leading-[17px] tracking-[1px] text-[rgb(200,150,62)]">
+                    {panel.tag}
+                  </span>
+                  <span className="d-rule-r" aria-hidden />
+                </div>
+              </div>
+            </Reveal>
+          );
+        })}
+      </div>
+    </section>
+
+    {/* ------------------------------------------------------ 04 Core values */}
+    <CoreValues />
+
+    {/* ------------------------------------------------------ 06 Our journey */}
+    <Journey />
+
+    {/* -------------------------------------------------------- 07 Final CTA */}
+    <section className="relative overflow-hidden py-32">
+      <div className="d-shell text-center">
+        <Reveal>
+          <span
+            className="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-full"
+            style={{
+              backgroundColor: "rgba(200, 150, 62, 0.1)",
+              border: "1px solid rgba(200, 150, 62, 0.3)",
+              boxShadow: "0 0 30px rgba(200, 150, 62, 0.2)",
+            }}
+          >
+            <Sparkles className="h-6 w-6 text-[rgb(200,150,62)]" />
+          </span>
         </Reveal>
 
-        <Reveal delay={100} className="card-surface flex flex-col justify-between gap-8 p-8 md:p-10">
-          <div>
-            <h2 className="display-sm font-extrabold text-ink">Stock our brands</h2>
-            <p className="prose-body mt-3">
-              Retail, pharmacy and e-commerce partners: request the current catalogue and trade terms
-              for any brand in the portfolio.
-            </p>
+        <Reveal delay={80}>
+          <h2 className="text-[clamp(2.25rem,4.5vw,60px)] font-bold leading-none tracking-[-1.5px] text-white">
+            <span className="block">{aboutCta.headline[0]}</span>
+            <span className="mt-2 block text-[rgb(245,200,66)]">
+              {aboutCta.headline[1]}
+              <span className="text-white">?</span>
+            </span>
+          </h2>
+        </Reveal>
+
+        <Reveal delay={140}>
+          <p className="mt-6 text-xl leading-7 tracking-[0.2px] text-white/55">
+            {aboutCta.subhead}
+          </p>
+        </Reveal>
+
+        <Reveal delay={200}>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            {aboutCta.buttons.map((button) => (
+              <Link
+                key={button.label}
+                to={button.to}
+                className={button.variant === "solid" ? "d-btn-solid" : "d-btn-outline"}
+              >
+                {button.label}
+                {button.variant === "solid" && <ArrowRight className="h-4 w-4" />}
+              </Link>
+            ))}
           </div>
-          <Link to="/contact" className="btn-ghost self-start">
-            Request the catalogue
-          </Link>
+        </Reveal>
+
+        <Reveal delay={260}>
+          <div className="mx-auto mt-16 max-w-3xl border-t border-white/[0.08] pt-8">
+            <p className="text-[10px] uppercase leading-[17px] tracking-[2px] text-white/45">
+              {aboutCta.trustedLabel}
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              {aboutCta.trusted.map((name) => (
+                <span
+                  key={name}
+                  className="rounded-full px-5 py-2.5 text-sm font-medium text-white/50"
+                  style={{
+                    backgroundColor: "rgba(255, 255, 255, 0.03)",
+                    border: "1px solid rgba(255, 255, 255, 0.08)",
+                  }}
+                >
+                  {name}
+                </span>
+              ))}
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>

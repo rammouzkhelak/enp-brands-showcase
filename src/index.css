@@ -57,6 +57,25 @@
   }
 }
 
+/*
+  Dark + gold theme, cloned from the Artists & More extraction bundle.
+  Scoped to `.enp-dark` so the light ENP pages (home, portfolio) are untouched.
+  Values below are the captured computed styles, not approximations.
+*/
+@layer base {
+  .enp-dark {
+    --d-bg: 10 10 10;              /* rgb(10,10,10)  page */
+    --d-panel: 30 25 28;           /* rgb(30,25,28)  card surface */
+    --d-panel-flat: 20 20 20;      /* rgb(20,20,20)  faq item */
+    --d-panel-deep: 12 12 12;      /* rgb(12,12,12)  values grid backdrop */
+    --d-gold: 200 150 62;          /* rgb(200,150,62) primary gold */
+    --d-gold-bright: 245 200 66;   /* rgb(245,200,66) button label */
+    --d-gold-edge: 212 160 23;     /* rgb(212,160,23) button border */
+    --d-amber: 245 158 11;         /* rgb(245,158,11)  values active */
+    --d-hair: 38 38 38;            /* rgb(38,38,38)   inactive corner */
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -185,6 +204,301 @@
       transparent 1px,
       transparent 11px
     );
+  }
+
+  /* Same slot on the dark theme — a light hatch would glow on a black page. */
+  .enp-dark .placeholder-hatch {
+    background-color: rgb(18, 18, 18);
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(200, 150, 62, 0.14) 0,
+      rgba(200, 150, 62, 0.14) 1px,
+      transparent 1px,
+      transparent 11px
+    );
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Dark + gold components (Artists & More clone). All scoped under `.enp-dark`.
+   --------------------------------------------------------------------------- */
+@layer components {
+  .enp-dark {
+    background-color: rgb(var(--d-bg));
+    color: #fff;
+    font-family: 'Montserrat', -apple-system, system-ui, 'Segoe UI', sans-serif;
+  }
+
+  .enp-dark h1,
+  .enp-dark h2,
+  .enp-dark h3,
+  .enp-dark h4 {
+    font-family: 'Montserrat', -apple-system, system-ui, 'Segoe UI', sans-serif;
+  }
+
+  /* ---- Layout ---- */
+  .d-shell {
+    @apply mx-auto w-full max-w-[1232px] px-6 sm:px-8;
+  }
+
+  /* ---- Type scale (captured px values) ---- */
+  .d-eyebrow {
+    @apply font-bold uppercase;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 3px;
+    color: rgb(var(--d-gold));
+  }
+
+  /* 30px at 390 → 96px at 1440, matching the captured mobile and desktop
+     hero sizes. Letter-spacing has to scale too, or -2.4px eats the small size. */
+  .d-h1 {
+    @apply font-bold uppercase;
+    font-size: clamp(1.875rem, 6.7vw, 96px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  /* Gold → cream gradient text fill used on both hero headlines. */
+  .d-h1-fill {
+    background-image: linear-gradient(
+      135deg,
+      rgb(212, 160, 23) 0%,
+      rgb(245, 230, 200) 45%,
+      rgb(200, 150, 62) 70%,
+      rgb(250, 240, 220) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* The home headline runs to three or four words a line, where the about and
+     contact ones run to two. Same treatment, one step down the scale so it
+     doesn't crowd the shell. */
+  .d-h1-long {
+    font-size: clamp(1.75rem, 5.2vw, 74px);
+  }
+
+  /* Inner-page headlines are full sentences ("Six international brands,
+     covering childhood end to end"), which need another step down or they run
+     to four lines of 74px caps. */
+  .d-h1-sentence {
+    font-size: clamp(1.625rem, 4.1vw, 56px);
+  }
+
+  .d-h2 {
+    @apply font-bold;
+    font-size: clamp(2rem, 3.4vw, 48px);
+    line-height: 1;
+    letter-spacing: -1.2px;
+  }
+
+  .d-h2-sm {
+    @apply font-bold;
+    font-size: clamp(1.75rem, 2.6vw, 36px);
+    line-height: 40px;
+    letter-spacing: -0.9px;
+  }
+
+  .d-lede {
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 28px;
+    letter-spacing: 0.2px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .d-body {
+    font-size: 16px;
+    line-height: 27.2px;
+    letter-spacing: -0.16px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* ---- Buttons ---- */
+  .d-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-bold uppercase transition-all duration-300;
+    font-size: 12px;
+    line-height: 20.4px;
+    letter-spacing: 1.2px;
+    padding: 12px 24px;
+  }
+
+  .d-btn-outline {
+    @apply d-btn;
+    color: rgb(var(--d-gold-bright));
+    border: 1px solid rgb(var(--d-gold-edge));
+    box-shadow: 0 0 15px rgba(212, 160, 23, 0.15);
+  }
+
+  .d-btn-outline:hover {
+    background-color: rgba(200, 150, 62, 0.12);
+    box-shadow: 0 0 24px rgba(212, 160, 23, 0.3);
+  }
+
+  .d-btn-solid {
+    @apply d-btn;
+    color: rgb(var(--d-gold-bright));
+    background-color: rgba(200, 150, 62, 0.1);
+    border: 1px solid rgb(var(--d-gold-edge));
+    box-shadow: 0 10px 15px -3px rgba(200, 150, 62, 0.2), 0 4px 6px -4px rgba(200, 150, 62, 0.2);
+  }
+
+  .d-btn-solid:hover {
+    background-color: rgba(200, 150, 62, 0.2);
+  }
+
+  /* ---- Surfaces ---- */
+  .d-card {
+    background-color: rgb(var(--d-panel));
+    background-image: linear-gradient(rgba(255, 255, 255, 0.09) 0%, rgba(153, 153, 153, 0) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(4px);
+  }
+
+  .d-pill {
+    @apply inline-flex items-center rounded-full;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+
+  /* Short gold hairline that flanks a section eyebrow. */
+  .d-rule-l,
+  .d-rule-r {
+    width: 32px;
+    height: 1px;
+  }
+
+  .d-rule-l {
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgb(var(--d-gold)));
+  }
+
+  .d-rule-r {
+    background-image: linear-gradient(to left, rgba(0, 0, 0, 0), rgb(var(--d-gold)));
+  }
+
+  /* ---- Form controls ---- */
+  .d-field {
+    @apply w-full rounded-2xl text-white outline-none transition-colors;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 12px 24px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .d-field::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .d-field:focus {
+    border-color: rgba(200, 150, 62, 0.6);
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .d-field-label {
+    @apply block font-semibold uppercase;
+    font-size: 10px;
+    line-height: 17px;
+    letter-spacing: 0.5px;
+    color: rgb(var(--d-gold));
+  }
+
+  /* Select needs its own arrow — the native one is invisible on a dark field. */
+  .d-select {
+    @apply d-field appearance-none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff80' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    padding-right: 48px;
+  }
+
+  .d-select option {
+    background-color: rgb(var(--d-panel));
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  /* Slow zoom on the full-bleed hero photo. */
+  @keyframes d-ken-burns {
+    0%,
+    100% {
+      transform: scale(1.07) translate(-14px, -4px);
+    }
+    50% {
+      transform: scale(1.14) translate(14px, 6px);
+    }
+  }
+
+  .animate-ken-burns {
+    animation: d-ken-burns 20s ease-in-out infinite;
+  }
+
+  /* Gold wash drifting across the hero scrim. */
+  @keyframes d-gradient-morph {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .animate-gradient-morph {
+    background-size: 400% 400%;
+    animation: d-gradient-morph 15s ease-in-out infinite;
+  }
+
+  /* Orbit rings on the sourcing-band globe. */
+  @keyframes d-orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-orbit {
+    animation: d-orbit 26s linear infinite;
+  }
+
+  .animate-orbit-reverse {
+    animation: d-orbit 34s linear infinite reverse;
+  }
+
+  /* Slow drift for the trade-signup particle field. */
+  @keyframes d-float {
+    0%,
+    100% {
+      transform: translateY(0) scale(1);
+      opacity: 0.35;
+    }
+    50% {
+      transform: translateY(-18px) scale(1.25);
+      opacity: 0.8;
+    }
+  }
+
+  .animate-float {
+    animation: d-float 9s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-ken-burns,
+    .animate-gradient-morph,
+    .animate-orbit,
+    .animate-orbit-reverse,
+    .animate-float {
+      animation: none;
+    }
   }
 }
 

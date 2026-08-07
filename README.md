@@ -12,41 +12,96 @@ Vite · React 18 · TypeScript · Tailwind CSS · shadcn/ui · React Router
 
 ```sh
 npm i          # install
-npm run dev    # local dev server
+npm run dev    # local dev server → http://localhost:8080
 npm run build  # production build to dist/
 npm run lint
 ```
 
+## Positioning — read before editing any CTA
+
+ENP is a **distributor and retailer**, not an agency taking pitches. Inbound traffic is
+stores, buyers and existing retail customers. Brand partnerships are ENP-initiated and
+selective, and the site never invites a brand to apply — the "Do you take on new brands?"
+FAQ on `/contact` is where that is stated.
+
+Every call to action points at stockists, trade supply or after-sales. Keep it that way.
+
 ## Pages
 
-| Route                | File                      | Purpose                                     |
-| -------------------- | ------------------------- | ------------------------------------------- |
-| `/`                  | `src/pages/Index.tsx`     | Home — hero, capabilities, brand grid, CTA  |
-| `/about`             | `src/pages/About.tsx`     | Story, what we look for, what we offer      |
-| `/portfolio`         | `src/pages/Portfolio.tsx` | Filterable brand grid + summary table       |
+| Route                | File                        | Purpose                                   |
+| -------------------- | --------------------------- | ----------------------------------------- |
+| `/`                  | `src/pages/Index.tsx`       | Hero slideshow, numbers, brands, story, sourcing, capabilities, trade signup |
+| `/about`             | `src/pages/About.tsx`       | Hero, stats, story, values, timeline      |
+| `/portfolio`         | `src/pages/Portfolio.tsx`   | Filterable brand grid + summary table     |
 | `/portfolio/:slug`   | `src/pages/BrandDetail.tsx` | Full page per brand                       |
-| `/contact`           | `src/pages/Contact.tsx`   | Enquiry form (mailto) + company details     |
+| `/contact`           | `src/pages/Contact.tsx`     | Form (mailto), offices, FAQ               |
 
-## Editing brand content
+## One dark theme, site-wide
 
-**`src/data/brands.ts` is the single source of truth.** Every brand card, detail page,
-footer link, nav entry, filter and table row is generated from it. To add, remove or
-reword a brand, edit that file only — nothing else needs touching.
+The whole site runs the dark charcoal + gold system cloned section-for-section from the
+Artists & More extraction bundle. The earlier light ENP theme is gone, along with the
+`Navbar`, `Footer`, `Logo` and `DarkLayout` components that served it.
 
-Each brand entry carries: `name`, `tagline`, `summary`, `story` paragraphs, an optional
-pull `quote`, `origin`, `founded`, `categories`, `facts`, `highlights`, brand `color`,
-`website`, and the image slots below.
+- **`PageLayout` is the only layout.** It applies the `.enp-dark` wrapper, `DarkNav` and
+  `DarkFooter`, resets scroll on navigation, and sets `<title>`/meta.
+- Dark tokens and component classes live in `src/index.css` under `.enp-dark`. The class
+  is now redundant as a scope (nothing else exists) but is kept as the single hook all
+  the dark component styles hang off.
+- Dark components live in `src/components/dark/`.
+- The light `:root` token block at the top of `index.css` still feeds the shadcn `ui/`
+  primitives, which are largely unused. Don't delete it without checking those.
 
-The `categories` export at the bottom of the same file drives the "territories" section
-on the home page and the portfolio filters.
+### Type scale
+
+`.d-h1` is the hero size, with two modifiers for longer strings — `.d-h1-long` for the
+home headline (three or four words a line) and `.d-h1-sentence` for inner-page headlines
+that are full sentences. Without them a sentence runs to four lines of 74px caps.
+
+## Home page
+
+Built from `~/Desktop/artistsandmore extraction/home/`, band for band in the source's
+document order, with three deliberate substitutions:
+
+| source band | here | why |
+| --- | --- | --- |
+| 06 Latest News | **What We Do** | ENP has no news feed; a distributor's capabilities matter more |
+| 07 Our Channel | **Working With Us** | Two retailer paths: become a stockist, after-sales |
+| 08 Testimonials | **omitted** | The source wall needs ten attributed quotes from named businesses. Supply real ones and the band can be built. |
+
+Two more notes on fidelity:
+
+- **The 05 globe is CSS, not WebGL.** The source drives a three.js canvas; that's a heavy
+  dependency for one decorative element, so `components/dark/Globe.tsx` is a lit sphere
+  with counter-rotating orbit rings. Same silhouette and motion, no 3D runtime.
+- **The hero slideshow** cycles whatever `homeHero.slides` holds — 5s dwell, 2s
+  cross-fade, matching the measured source timings. Reduced motion pins slide one.
+
+## Editing content
+
+Two files, and only two:
+
+**`src/data/brands.ts`** — every brand card, detail page, footer link, nav mega-menu
+entry, filter, table row and home brand card is generated from it. Each entry carries
+`name`, `tagline`, `summary`, `story`, an optional `quote`, `origin`, `founded`,
+`categories`, `facts`, `highlights`, brand `color`, `website`, and the image slots below.
+The `categories` export at the bottom drives the territory lists.
+
+**`src/data/site.ts`** — all page copy: home bands, about, contact, nav and footer. It
+also flags every placeholder value still needing real ENP data with `⚠️`:
+
+- `PHONE_BEIRUT` / `PHONE_WHATSAPP` — invented, formatted as Lebanese numbers
+- The `500+ SKUs` stat
+- Every year in `journey`
+- The second office card (Warehouse & Distribution)
+- `SOCIAL` urls
 
 ## Images
 
 Image slots are explicit fields on each brand: `logo`, `cover` and a four-item `gallery`.
 
 - Set a value to a path (e.g. `/brands/my-image.png`, resolved from `public/`) to show art.
-- Set it to `null` to render a **labelled placeholder** — a hatched box naming what belongs
-  there. Nothing breaks, and it's obvious at a glance what art is still missing.
+- Set it to `null` to render a **labelled placeholder** — a gold-hatched box naming what
+  belongs there. Nothing breaks, and it's obvious at a glance what art is still missing.
 
 All images render through `src/components/Media.tsx`, which handles the placeholder
 fallback, aspect ratio and object-fit.
@@ -61,28 +116,36 @@ Current placeholders awaiting artwork:
 
 Drop new files into `public/brands/` and point the relevant field at them.
 
-Existing photography lives in `public/lovable-uploads/`. `src/assets/` still holds a few
-unused images from the previous version of the site — kept in case they're wanted, safe
-to delete otherwise.
+### The ENP mark
 
-## Design system
+`public/brands/enp-logo.png` is the uploaded logo with its white plate knocked out, so it
+can sit on the dark nav and hero — the white sticker outline around each letter is part of
+the artwork and is preserved. The original opaque-white file is still at
+`/lovable-uploads/e65fdc14-…png` and remains the `og:image`.
 
-Colour, type and component tokens live in `src/index.css` (`:root`) and are exposed to
-Tailwind in `tailwind.config.ts`. Palette is ink/paper/mist/sand with an ENP blue and
-pink sampled from the ENP mark. Headings use Plus Jakarta Sans, body uses Inter.
-
-Reusable classes: `.shell`, `.section`, `.display-*`, `.lede`, `.prose-body`, `.eyebrow`,
-`.btn-*`, `.pill`, `.card-surface`.
+Note the mark's tagline ("Entertainment & Nursery Products") is dark navy, which is
+low-contrast on black. The hero lifts it with a drop-shadow. A light-on-dark logo variant
+would be better if one exists.
 
 ## Shared components
 
-- `PageLayout` — nav + footer + scroll reset + per-page `<title>`/meta
-- `Navbar` — sticky desktop nav, mobile drawer
-- `Reveal` — scroll-triggered fade-up (respects `prefers-reduced-motion`; anything already
-  on screen at mount reveals immediately)
+- `PageLayout` — the one layout: `.enp-dark` + `DarkNav` + `DarkFooter` + scroll reset + meta
+- `PageHead` — header band for inner pages that have no hero photography
+- `DarkHero` — full-bleed photo hero (About, Contact)
+- `HomeHero` — the slideshow hero
+- `SectionHead` + `MobileCta` — band header with the source's duplicated mobile CTA
+- `ShowcaseCard` — linked image card, 4:3 with a CTA row or 16:9 without
+- `BrandCard` — the richer portfolio card (origin, year, category pills)
+- `CountUp` / `StatCard` — flat and boxed treatments of the same stat
+- `Reveal` — scroll-triggered fade-up, respecting `prefers-reduced-motion`
 - `Media` — image with placeholder fallback
-- `BrandCard` — portfolio card
-- `Logo` — ENP wordmark, light and inverted
+
+## Forms
+
+There is no backend. Both the contact form and the trade signup open the visitor's mail
+client with the message pre-filled rather than pretending to POST somewhere. Both carry
+the same `website` honeypot field — kept off-screen rather than `display:none`, because
+some bots skip hidden fields and that's the whole point of the trap.
 
 ## Note on brand content
 

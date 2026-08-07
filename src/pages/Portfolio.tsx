@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import PageLayout from "../components/PageLayout";
+import PageHead from "../components/dark/PageHead";
 import Reveal from "../components/Reveal";
 import BrandCard from "../components/BrandCard";
 import { brands, categories } from "../data/brands";
@@ -25,29 +26,15 @@ const Portfolio: React.FC = () => {
       title="Portfolio — ENP Brands"
       description="The ENP Brands portfolio: Infantino, Vital Baby, Huffy, CAM, Baby Trend and Headu — baby gear, feeding, learning and outdoor play."
     >
-      {/* ------------------------------------------------------------ Page head */}
-      <section className="bg-sand pt-[72px]">
-        <div className="shell py-16 md:py-24">
-          <Reveal>
-            <p className="eyebrow">Portfolio</p>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 className="display-lg mt-5 max-w-4xl text-ink">
-              Six international brands, covering childhood end to end.
-            </h1>
-          </Reveal>
-          <Reveal delay={160}>
-            <p className="lede mt-7 max-w-2xl">
-              Each brand below is a specialist in its own category, with its own heritage and its own
-              standards. Open any of them for the full story, product territories and highlights.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHead
+        eyebrow="Portfolio"
+        headline="Six international brands, covering childhood end to end"
+        lede="Each brand below is a specialist in its own category, with its own heritage and its own standards. Open any of them for the full story, product territories and highlights."
+      />
 
       {/* -------------------------------------------------------------- Filters */}
-      <section className="sticky top-[72px] z-30 border-y border-line bg-paper/90 backdrop-blur-xl">
-        <div className="shell flex gap-2 overflow-x-auto py-4 no-scrollbar">
+      <section className="sticky top-[60px] z-30 border-y border-white/[0.08] bg-[rgb(10,10,10)]/90 backdrop-blur-md">
+        <div className="d-shell flex gap-2 overflow-x-auto py-4 no-scrollbar">
           {filters.map((f) => (
             <button
               key={f}
@@ -56,8 +43,8 @@ const Portfolio: React.FC = () => {
               aria-pressed={filter === f}
               className={`whitespace-nowrap rounded-full border px-4 py-2 text-[13px] font-medium transition-all duration-300 ${
                 filter === f
-                  ? "border-ink bg-ink text-white"
-                  : "border-line bg-paper text-muted-ink hover:border-ink hover:text-ink"
+                  ? "border-[rgb(212,160,23)] bg-[rgba(200,150,62,0.12)] text-[rgb(245,200,66)]"
+                  : "border-white/12 text-white/55 hover:border-white/30 hover:text-white"
               }`}
             >
               {f}
@@ -67,8 +54,8 @@ const Portfolio: React.FC = () => {
       </section>
 
       {/* ---------------------------------------------------------- Brand grid */}
-      <section className="section-tight">
-        <div className="shell">
+      <section className="py-16 md:py-20">
+        <div className="d-shell">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visible.map((brand, i) => (
               <Reveal key={brand.slug} delay={(i % 3) * 80}>
@@ -78,56 +65,56 @@ const Portfolio: React.FC = () => {
           </div>
 
           {visible.length === 0 && (
-            <p className="prose-body py-16 text-center">No brands in this territory yet.</p>
+            <p className="py-16 text-center text-white/50">No brands in this territory yet.</p>
           )}
         </div>
       </section>
 
       {/* ----------------------------------------------------------- Index list */}
-      <section className="section-tight bg-mist">
-        <div className="shell">
+      <section className="border-t border-white/[0.06] py-16 md:py-20">
+        <div className="d-shell">
           <Reveal>
-            <p className="eyebrow">At a glance</p>
-            <h2 className="display-md mt-4 max-w-2xl text-ink">The portfolio in one table.</h2>
+            <p className="d-eyebrow">At a glance</p>
+            <h2 className="d-h2 mt-4 max-w-2xl text-white">The portfolio in one table.</h2>
           </Reveal>
 
           <Reveal delay={100} className="mt-10 overflow-x-auto">
             <table className="w-full min-w-[640px] border-separate border-spacing-0 text-left">
               <thead>
-                <tr className="text-[11px] uppercase tracking-[0.14em] text-muted-ink">
-                  <th className="border-b border-line pb-4 pr-4 font-semibold">Brand</th>
-                  <th className="border-b border-line pb-4 pr-4 font-semibold">Origin</th>
-                  <th className="border-b border-line pb-4 pr-4 font-semibold">Since</th>
-                  <th className="border-b border-line pb-4 pr-4 font-semibold">Specialism</th>
-                  <th className="border-b border-line pb-4 font-semibold" />
+                <tr className="text-[11px] uppercase tracking-[0.14em] text-white/40">
+                  <th className="border-b border-white/10 pb-4 pr-4 font-semibold">Brand</th>
+                  <th className="border-b border-white/10 pb-4 pr-4 font-semibold">Origin</th>
+                  <th className="border-b border-white/10 pb-4 pr-4 font-semibold">Since</th>
+                  <th className="border-b border-white/10 pb-4 pr-4 font-semibold">Specialism</th>
+                  <th className="border-b border-white/10 pb-4 font-semibold" />
                 </tr>
               </thead>
               <tbody>
                 {brands.map((brand) => (
                   <tr key={brand.slug} className="group align-top">
-                    <td className="border-b border-line py-5 pr-4">
+                    <td className="border-b border-white/[0.07] py-5 pr-4">
                       <div className="flex items-center gap-3">
                         <span
                           className="h-2.5 w-2.5 shrink-0 rounded-full"
                           style={{ backgroundColor: brand.color }}
                           aria-hidden
                         />
-                        <span className="font-display font-extrabold text-ink">{brand.name}</span>
+                        <span className="font-bold text-white">{brand.name}</span>
                       </div>
                     </td>
-                    <td className="border-b border-line py-5 pr-4 text-sm text-muted-ink">
+                    <td className="border-b border-white/[0.07] py-5 pr-4 text-sm text-white/55">
                       {brand.origin}
                     </td>
-                    <td className="border-b border-line py-5 pr-4 text-sm text-muted-ink">
+                    <td className="border-b border-white/[0.07] py-5 pr-4 text-sm text-white/55">
                       {brand.founded}
                     </td>
-                    <td className="border-b border-line py-5 pr-4 text-sm text-muted-ink">
+                    <td className="border-b border-white/[0.07] py-5 pr-4 text-sm text-white/55">
                       {brand.categories.slice(0, 2).join(" · ")}
                     </td>
-                    <td className="border-b border-line py-5 text-right">
+                    <td className="border-b border-white/[0.07] py-5 text-right">
                       <Link
                         to={`/portfolio/${brand.slug}`}
-                        className="btn-quiet text-[13px] opacity-60 transition-opacity group-hover:opacity-100"
+                        className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[rgb(200,150,62)] opacity-60 transition-opacity group-hover:opacity-100"
                       >
                         Open <ArrowRight className="h-3.5 w-3.5" />
                       </Link>

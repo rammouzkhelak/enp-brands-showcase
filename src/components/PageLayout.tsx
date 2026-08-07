@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import Navbar from "./Navbar";
-import Footer from "./Footer";
+import DarkNav from "./dark/DarkNav";
+import DarkFooter from "./dark/DarkFooter";
 
 interface PageLayoutProps {
   children: React.ReactNode;
@@ -20,6 +20,15 @@ const setMeta = (name: string, content: string) => {
   tag.content = content;
 };
 
+/**
+ * The one layout for every route: dark chrome, scroll reset and per-page
+ * `<title>`/meta.
+ *
+ * The `.enp-dark` wrapper carries the theme tokens and component classes
+ * defined in `index.css`. It used to scope the dark theme to About and Contact
+ * only; now that the whole site is dark it wraps everything, and the class is
+ * kept as the single hook the dark component styles hang off.
+ */
 const PageLayout: React.FC<PageLayoutProps> = ({ children, title, description }) => {
   const { pathname } = useLocation();
 
@@ -33,10 +42,10 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children, title, description })
   }, [title, description]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <Navbar />
+    <div className="enp-dark flex min-h-screen flex-col">
+      <DarkNav />
       <main className="flex-1">{children}</main>
-      <Footer />
+      <DarkFooter />
     </div>
   );
 };

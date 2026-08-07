@@ -4,20 +4,29 @@ import PageLayout from "../components/PageLayout";
 
 const NotFound = () => (
   <PageLayout title="Page not found — ENP Brands">
-    <section className="flex min-h-[70vh] items-center bg-sand pt-[72px]">
-      <div className="shell py-20 text-center">
-        <p className="eyebrow">404</p>
-        <h1 className="display-lg mx-auto mt-5 max-w-2xl text-ink">
-          We couldn't find that page.
+    <section className="relative flex min-h-[70vh] items-center overflow-hidden pt-[60px]">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
+        aria-hidden
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 900px 420px at 50% 0%, rgba(200,150,62,0.13) 0%, rgba(0,0,0,0) 70%)",
+        }}
+      />
+
+      <div className="d-shell relative py-20 text-center">
+        <p className="d-eyebrow">404</p>
+        <h1 className="d-h1 d-h1-sentence mx-auto mt-5 max-w-2xl">
+          <span className="d-h1-fill">We couldn&rsquo;t find that page</span>
         </h1>
-        <p className="lede mx-auto mt-6 max-w-lg">
+        <p className="d-lede mx-auto mt-6 max-w-lg">
           The link may be out of date. Try the portfolio, or head back to the homepage.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Link to="/" className="btn-primary">
+          <Link to="/" className="d-btn-solid">
             Back to home <ArrowRight className="h-4 w-4" />
           </Link>
-          <Link to="/portfolio" className="btn-ghost">
+          <Link to="/portfolio" className="d-btn-outline">
             View the portfolio
           </Link>
         </div>
