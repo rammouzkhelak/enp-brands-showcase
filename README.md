@@ -155,14 +155,16 @@ Drop new files into `public/brands/` and point the relevant field at them.
 
 ### The ENP mark
 
-`public/brands/enp-logo.png` is the uploaded logo with its white plate knocked out, so it
-can sit on the dark nav and hero — the white sticker outline around each letter is part of
-the artwork and is preserved. The original opaque-white file is still at
+`public/brands/enp-logo.png` is a cleanly cut-out RGBA master, trimmed to the artwork's
+alpha bounding box. Keep it trimmed: the supplied original centres the mark on a 1080²
+canvas, and since the nav and hero size the logo by height (`h-9 w-auto`), that padding
+renders the mark at a fraction of its box. The original opaque-white file is still at
 `/lovable-uploads/e65fdc14-…png` and remains the `og:image`.
 
-Note the mark's tagline ("Entertainment & Nursery Products") is dark navy, which is
-low-contrast on black. The hero lifts it with a drop-shadow. A light-on-dark logo variant
-would be better if one exists.
+Nothing in the artwork lifts it off a dark background — there is no white outline around
+the letters — and the mark's tagline ("Entertainment & Nursery Products") is dark navy,
+which is low-contrast on black. The hero compensates with a white drop-shadow. A
+light-on-dark logo variant would be better if one exists.
 
 ## Shared components
 

@@ -57,10 +57,17 @@ export const navItems = [
 /**
  * The ENP mark, used in the nav and as the home hero wordmark.
  *
- * This is the uploaded logo with its white plate knocked out so it can sit on
- * the dark theme — the white sticker outline around each letter is part of the
- * artwork and is preserved. The original opaque-white version is still at
- * `/lovable-uploads/e65fdc14-…png` and remains the og:image.
+ * A cleanly cut-out RGBA master, trimmed to the artwork's alpha bounding box —
+ * the supplied file centres the mark on a 1080² canvas, and that padding would
+ * shrink the mark to a fraction of its box under `h-9 w-auto`.
+ *
+ * Unlike the version it replaced, there is no white sticker outline around the
+ * letters, so nothing in the artwork lifts it off a dark background: the mark's
+ * blue and its navy tagline are low-contrast on near-black and need a lift from
+ * CSS. See the drop-shadow on the home hero.
+ *
+ * The original opaque-white version is still at `/lovable-uploads/e65fdc14-…png`
+ * and remains the og:image.
  */
 export const LOGO = "/brands/enp-logo.png";
 
