@@ -5,3 +5,16 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+# The site moved to enpbrands.com. Netlify 301s www.enp-brands.com to the
+# primary domain on its own but leaves the old apex serving a 200, so the two
+# domains were both answering with the same pages. Forced because a real file
+# exists at these paths and an unforced rule would lose to it.
+#
+# Rules in this file run before public/_redirects, so the SPA fallback there
+# only ever sees requests that already belong to enpbrands.com.
+[[redirects]]
+  from = "https://enp-brands.com/*"
+  to = "https://enpbrands.com/:splat"
+  status = 301
+  force = true
