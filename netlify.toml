@@ -1,0 +1,7 @@
+# Build settings, kept in the repo rather than only in the Netlify UI.
+# The SPA fallback lives in public/_redirects so there is one source of truth
+# for routing; Vite copies public/ into dist/ on build.
+
+[build]
+  command = "npm run build"
+  publish = "dist"

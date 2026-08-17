@@ -1,0 +1,4 @@
+# Every route is served by index.html and resolved client-side by React Router.
+# Without this, direct loads and refreshes on /about, /portfolio, /contact and
+# /portfolio/:slug return a 404 from the host.
+/*    /index.html   200

@@ -186,6 +186,31 @@ client with the message pre-filled rather than pretending to POST somewhere. Bot
 the same `website` honeypot field — kept off-screen rather than `display:none`, because
 some bots skip hidden fields and that's the whole point of the trap.
 
+## Deployment
+
+The site is hosted on **Netlify**, built from `main` (`npm run build` → `dist/`, pinned in
+`netlify.toml`).
+
+`public/_redirects` holds the SPA fallback (`/* → /index.html 200`). It is not optional:
+without it every route other than `/` 404s on direct load and refresh, because the host
+looks for a file that a client-side router is supposed to produce.
+
+### Domains
+
+| Domain | Role | Registrar | DNS |
+| --- | --- | --- | --- |
+| `enpbrands.com` | primary | Hostinger | Cloudflare |
+| `enp-brands.com` | alias, 301s to primary | GoDaddy | Netlify DNS |
+
+Netlify serves one **primary domain** and 301-redirects every other attached domain to it,
+so the old→new redirect is a dashboard setting, not a redirect rule in this repo.
+
+Keep `enp-brands.com` registered and attached. The redirect and the accumulated SEO both
+depend on it, and its zone still carries live Hostinger MX records.
+
+Mail for both domains is Hostinger. `enpbrands.com` publishes MX, SPF and DMARC at
+Cloudflare; `enp-brands.com` has MX only.
+
 ## Note on brand content
 
 Facts, taglines and quotes for each brand were taken from the brands' own websites and
