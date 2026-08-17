@@ -23,7 +23,7 @@
 
 /* ---------------------------------------------------------------- contact */
 
-export const EMAIL = "info@enp-brands.com";
+export const EMAIL = "andrew@enpbrands.com";
 
 /**
  * The one number. It is both the landline and the WhatsApp line, so the site
